@@ -105,7 +105,7 @@ const TechList: FC<{category: TechCategory}> = ({category}) => (
     {category.technologies.map(({name, Icon, color}) => (
       <li className="group flex flex-col items-center gap-3 text-center" key={name}>
         <Icon aria-hidden className={cn('size-9 shrink-0 sm:size-10', color, LOGO_HOVER)} />
-        <span className="text-xs text-balance text-foreground/80 sm:text-sm">{name}</span>
+        <span className="text-xs font-semibold text-balance text-foreground/80 sm:text-sm">{name}</span>
       </li>
     ))}
   </ul>
