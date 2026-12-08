@@ -98,3 +98,11 @@ Keep completion reports concise: what changed, why, which checks passed, and rem
 - `§` references always mean `CONVENTIONS.md` sections.
 - `scripts/check-instructions.mjs` (part of `pnpm lint` and `pnpm verify:fast`) validates frontmatter, `applyTo` globs, routing, referenced files, `pnpm` scripts, section references and duplicated rules. Fix the instruction, not the check.
 - When following up on an existing PR, never rewrite its title or description; append to it as described in GitWorkflow.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
