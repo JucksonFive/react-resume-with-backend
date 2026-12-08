@@ -124,4 +124,22 @@ describe('useProfileImage', () => {
 
     expect(result.current.error).toBeNull();
   });
+
+  describe('with a prerendered value', () => {
+    it('uses a prerendered photo without requesting it again', () => {
+      const {result} = renderHook(() => useProfileImage(sanityImage('prerendered')));
+
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.image).toEqual(sanityImage('prerendered'));
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('treats a prerendered null as "no profile photo" and does not fetch', () => {
+      const {result} = renderHook(() => useProfileImage(null));
+
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.image).toBeNull();
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+  });
 });

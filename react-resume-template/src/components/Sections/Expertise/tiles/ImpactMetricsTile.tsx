@@ -1,16 +1,8 @@
 import {animate, motion, useInView, useMotionValue, useReducedMotion, useTransform} from 'framer-motion';
 import {FC, useEffect, useRef} from 'react';
 
+import {SHIPPING_SINCE, yearsSince} from '../../../../functions/yearsSince';
 import ExpertiseTile from '../ExpertiseTile';
-
-const SHIPPING_SINCE = new Date('2022-05-01T00:00:00Z');
-
-const yearsSince = (from: Date): number => {
-  const now = new Date();
-  const diffMs = now.getTime() - from.getTime();
-  const years = diffMs / (1000 * 60 * 60 * 24 * 365.25);
-  return Math.max(0, Math.round(years));
-};
 
 interface Metric {
   value: number;
@@ -29,36 +21,31 @@ interface CountProps {
   suffix: string;
 }
 
+/**
+ * Animated count-up for a metric.
+ *
+ * The real value is rendered on the server and stays put if the observer never
+ * fires, so crawlers and no-JS visitors read the actual number; the count-up
+ * from 0 plays only once the tile scrolls into view.
+ *
+ * @param props - Target value and suffix.
+ * @returns The animated number.
+ */
 const Count: FC<CountProps> = ({target, suffix}) => {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, {once: true, amount: 0.2});
-  const mv = useMotionValue(shouldReduceMotion ? target : 0);
+  const mv = useMotionValue(target);
   const rounded = useTransform(mv, latest => Math.round(latest).toString());
 
   useEffect(() => {
-    if (shouldReduceMotion) {
-      mv.set(target);
+    if (shouldReduceMotion || !inView) {
       return;
     }
-    if (!inView) return;
-    const controls = animate(mv, target, {duration: 1.4, ease: [0.22, 1, 0.36, 1]});
+    const controls = animate(mv, target, {from: 0, duration: 1.4, ease: [0.22, 1, 0.36, 1]});
+
     return () => controls.stop();
   }, [inView, mv, shouldReduceMotion, target]);
-
-  // Fallback: jos IntersectionObserver ei syystä tai toisesta laukea
-  // (esim. pienet viewport-ongelmat mobiililla), aseta arvo viiveellä.
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-    const timeout = window.setTimeout(() => {
-      if (mv.get() === 0 && target !== 0) {
-        const controls = animate(mv, target, {duration: 1.4, ease: [0.22, 1, 0.36, 1]});
-        return () => controls.stop();
-      }
-      return undefined;
-    }, 2000);
-    return () => window.clearTimeout(timeout);
-  }, [mv, shouldReduceMotion, target]);
 
   return (
     <span className="inline-flex items-baseline tabular-nums">

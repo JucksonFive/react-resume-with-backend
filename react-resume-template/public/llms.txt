@@ -1,39 +1,32 @@
 # Jukka-Pekka Lappalainen
 
-> Full Stack Developer based in Nurmijärvi, Finland
+> Full-stack developer based in Nurmijärvi, Finland. Builds web applications with TypeScript and React, Java and Spring Boot, Python and Node.js, deployed on AWS with CI/CD and automated tests. Available for freelance and consulting work.
 
 ## About
 
-Jukka-Pekka Lappalainen is an enthusiastic and experienced full-stack developer with a passion for creating innovative solutions. With a solid educational background in ICT from the University of Jyvaskyla, he has cultivated a diverse skill set spanning programming languages, frameworks, and problem-solving techniques.
+Jukka-Pekka "Jukkis" Lappalainen is a full-stack developer who has been shipping production software since 2022. His day-to-day stack covers TypeScript, React, Vite and Tailwind CSS on the frontend; Java with Spring Boot, Python and Node.js on the backend; AWS, GitHub Actions CI/CD pipelines and OIDC-based IAM roles; and test automation with Playwright, Vitest and Jest. He uses AI coding tools such as Claude Code and GitHub Copilot in his development workflow.
 
-Beyond programming, he brings a unique perspective to his work from extensive experience as a sound engineer, which has exposed him to both software and hardware aspects, fostering a disciplined approach to troubleshooting and problem-solving.
+He studied ICT at the University of Jyväskylä, has a background in ethical hacking (web and system security), and has extensive experience in sound engineering.
 
-## Skills
+## Services
 
-- Programming: React, TypeScript, Python, Java
-- Cloud: Amazon Web Services (AWS)
-- Security: Ethical Hacking (Web, System)
-- Audio: Audio Designing & Mixing (Ableton Live 10)
+Available for freelance and consulting work:
+
+- Full-stack web application development
+- AWS cloud and CI/CD pipelines
+- Test automation
 
 ## Location
 
 Nurmijärvi, Finland
 
-## Education
-
-University of Jyvaskyla — ICT
-
-## Employment
-
-Full Stack Developer
-
 ## Contact
 
 - Email: jukka-pekka.lappalainen@outlook.com
-- GitHub: https://github.com/Hizaguru
+- GitHub: https://github.com/JucksonFive
 - LinkedIn: https://www.linkedin.com/in/jukka-pekka-lappalainen-0365001a7/
 - Website: https://www.jukkis.eu/
 
 ## Portfolio
 
-Visit https://www.jukkis.eu/ to see projects and portfolio items.
+Projects, skills and contact details: https://www.jukkis.eu/

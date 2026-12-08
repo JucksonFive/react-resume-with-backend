@@ -25,8 +25,21 @@ const Skeleton: FC = () => (
   </div>
 );
 
-const Projects: FC = memo(() => {
-  const {data, isLoading, error, refetch} = usePortfolioItems();
+type ProjectsProps = Readonly<{
+  /** Items prerendered by `getStaticProps`; `undefined` makes the browser fetch them. */
+  initialItems?: ReadonlyArray<PortfolioItem>;
+}>;
+
+/**
+ * Projects section: filterable grid of portfolio items with a details modal.
+ *
+ * Prerendered items render immediately, so the cards are in the initial HTML.
+ *
+ * @param props - Optional prerendered portfolio items.
+ * @returns The Projects section.
+ */
+const Projects: FC<ProjectsProps> = memo(({initialItems}) => {
+  const {data, isLoading, error, refetch} = usePortfolioItems(initialItems);
   const [filter, setFilter] = useState<Category>('all');
   const [selected, setSelected] = useState<PortfolioItem | null>(null);
 

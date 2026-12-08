@@ -48,5 +48,5 @@ export default defineConfig([
     rules: {'@typescript-eslint/no-require-imports': 'off'},
   },
   prettier,
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'coverage/**', 'next-env.d.ts', 'public/**']),
+  globalIgnores(['.next/**', '.remember/**', 'out/**', 'build/**', 'coverage/**', 'next-env.d.ts', 'public/**']),
 ]);

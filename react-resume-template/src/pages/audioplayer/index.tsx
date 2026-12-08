@@ -1,15 +1,18 @@
-import Head from 'next/head';
+import type {ReactElement} from 'react';
 
-function AudioPlayer(): React.JSX.Element {
-  return (
-    <>
-      <Head>
-        <title>Audio Player | Jukka-Pekka Lappalainen</title>
-        <meta content="Audio player placeholder page." name="description" />
-      </Head>
-      <div>index</div>
-    </>
-  );
-}
+import Page from '../../components/Layout/Page';
+import {audioPlayerPageMeta} from '../../seo/metadata';
+
+/**
+ * Placeholder audio player page. Reachable, but `noindex` and excluded from the
+ * sitemap until it has real content.
+ *
+ * @returns The placeholder page.
+ */
+const AudioPlayer = (): ReactElement => (
+  <Page meta={audioPlayerPageMeta}>
+    <div>index</div>
+  </Page>
+);
 
 export default AudioPlayer;

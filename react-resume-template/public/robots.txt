@@ -2,45 +2,40 @@
 User-agent: *
 Allow: /
 
-# *
-User-agent: *
-Disallow: /404
-Disallow: /500
-
 # GPTBot
 User-agent: GPTBot
-Allow: /
-
-# ChatGPT-User
-User-agent: ChatGPT-User
-Allow: /
-
-# Google-Extended
-User-agent: Google-Extended
-Allow: /
-
-# anthropic-ai
-User-agent: anthropic-ai
-Allow: /
+Disallow: /
 
 # ClaudeBot
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
-# Bytespider
-User-agent: Bytespider
-Allow: /
+# anthropic-ai
+User-agent: anthropic-ai
+Disallow: /
 
-# PerplexityBot
-User-agent: PerplexityBot
-Allow: /
+# Google-Extended
+User-agent: Google-Extended
+Disallow: /
 
 # Applebot-Extended
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
+
+# CCBot
+User-agent: CCBot
+Disallow: /
+
+# Bytespider
+User-agent: Bytespider
+Disallow: /
+
+# meta-externalagent
+User-agent: meta-externalagent
+Disallow: /
 
 # Host
-Host: https://www.jukkis.eu/
+Host: https://www.jukkis.eu
 
 # Sitemaps
 Sitemap: https://www.jukkis.eu/sitemap.xml

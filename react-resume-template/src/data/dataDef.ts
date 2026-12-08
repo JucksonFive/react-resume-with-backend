@@ -1,16 +1,8 @@
 import {StaticImageData} from 'next/image';
-import {ComponentType, FC, ReactNode, SVGProps} from 'react';
+import {ComponentType, FC, SVGProps} from 'react';
 
 import {IconProps} from '../components/Icon/Icon';
 
-export interface HomepageMeta {
-  title: string;
-  description: string;
-  author: string;
-  keywords: string;
-  ogImageUrl?: string;
-  children?: ReactNode;
-}
 //Portfolio image section
 export interface SanityImage {
   _id: string;
