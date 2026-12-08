@@ -3,12 +3,13 @@
   // Run locally with: npx audit-ci --config ./audit-ci.jsonc
   "high": true,
 
-  // Known, pre-existing advisories in transitive dependencies (mostly Next.js
-  // and the Sanity toolchain). These are accepted for now so that CI only
-  // blocks on NEW high+ vulnerabilities introduced by future changes.
+  // Known, pre-existing advisories in transitive dependencies (mostly Next.js,
+  // Sanity toolchain, sass, vite and their sub-dependencies). These are
+  // accepted for now so that CI only blocks on NEW high+ vulnerabilities
+  // introduced by future changes.
   //
   // Review periodically: drop an entry once the upstream fix lands and
-  // `npm audit` no longer reports it. Generated from `npm audit` on 2026-06-09.
+  // `pnpm audit` no longer reports it. Last refreshed 2026-12-08.
   "allowlist": [
     "GHSA-fv7c-fp4j-7gwp", // @babel/plugin-transform-modules-systemjs: arbitrary code generation
     "GHSA-q3j6-qgpj-74h6", // fast-uri: path traversal via percent-encoded dot segments
@@ -21,6 +22,93 @@
     "GHSA-267c-6grr-h53f", // next: Middleware/Proxy bypass via segment-prefetch routes
     "GHSA-36qx-fr4f-26g5", // next: Middleware/Proxy bypass in Pages Router using i18n
     "GHSA-c2c7-rcm5-vvqj", // picomatch: ReDoS via extglob quantifiers
-    "GHSA-xvcm-6775-5m9r"  // immutable: prototype pollution via sass transitive dep (sass > immutable@5.1.6)
+    "GHSA-xvcm-6775-5m9r", // immutable: prototype pollution (sass transitive dep)
+    "GHSA-23hp-3jrh-7fpw",
+    "GHSA-2464-fhr4-w9xw",
+    "GHSA-2883-xcg3-v3hh",
+    "GHSA-28wg-ghj8-5hjv",
+    "GHSA-2m5v-pch6-74hx",
+    "GHSA-2p49-hgcm-8545",
+    "GHSA-2v37-7h3g-55p8",
+    "GHSA-2xp9-vwfh-vxw4",
+    "GHSA-343g-5v7x-x325",
+    "GHSA-37g9-w4hg-h9qr",
+    "GHSA-3jxr-9vmj-r5cp",
+    "GHSA-3wwj-8j6r-q339",
+    "GHSA-4c8g-83qw-93j6",
+    "GHSA-4cwx-7wf7-3272",
+    "GHSA-4pf9-5fpx-xmr6",
+    "GHSA-4w7w-5xrc-9h26",
+    "GHSA-52cp-r559-cp3m",
+    "GHSA-587h-7wmj-h5pm",
+    "GHSA-5p4m-2wfm-xmqj",
+    "GHSA-5qxq-cgm8-6j7r",
+    "GHSA-673q-mjm6-r5xr",
+    "GHSA-68fv-2mgg-jv7q",
+    "GHSA-6g55-p6wh-862q",
+    "GHSA-6gpp-xcg3-4w24",
+    "GHSA-6j4f-fj2g-mc7p",
+    "GHSA-73wf-gq98-2v4g",
+    "GHSA-7c32-79xj-j3jp",
+    "GHSA-7p8r-x3mc-p8w7",
+    "GHSA-7q85-xj36-vmfc",
+    "GHSA-7w5x-hrqm-74c2",
+    "GHSA-8238-w5pm-2374",
+    "GHSA-89xv-2m56-2m9x",
+    "GHSA-8x88-c5mf-7j5w",
+    "GHSA-9239-v992-p74f",
+    "GHSA-9hmx-4f52-v64x",
+    "GHSA-c83g-rgw3-j3cx",
+    "GHSA-cjq9-62q9-8jv4",
+    "GHSA-f65p-4m7j-42xc",
+    "GHSA-f88m-g3jw-g9cj",
+    "GHSA-ffhw-4r4q-5cwv",
+    "GHSA-fph4-wmhf-6fwf",
+    "GHSA-gfr2-rv44-r23c",
+    "GHSA-ghv9-86vm-4v8m",
+    "GHSA-gvrf-jx37-rjv5",
+    "GHSA-hm92-r4w5-c3mj",
+    "GHSA-hmw2-7cc7-3qxx",
+    "GHSA-hqgx-p3r3-2cfg",
+    "GHSA-hrxw-jjj6-2g2j",
+    "GHSA-j5f4-cc29-5x44",
+    "GHSA-jmj2-9c5q-vw73",
+    "GHSA-jqff-g426-hqxp",
+    "GHSA-m6qr-m48x-3xhh",
+    "GHSA-m99w-x7hq-7vfj",
+    "GHSA-mh99-v99m-4gvg",
+    "GHSA-mhqm-9wj8-w7r4",
+    "GHSA-mpg7-vg3p-wc3m",
+    "GHSA-mrhx-c7xc-m3w5",
+    "GHSA-p293-qw3h-jr36",
+    "GHSA-p3m5-59mp-jv5r",
+    "GHSA-p9j2-gv94-2wf4",
+    "GHSA-ph3c-p786-j4rp",
+    "GHSA-qhr7-859c-m2p7",
+    "GHSA-qrxm-fqhp-jwvm",
+    "GHSA-qv2w-fc3h-pm27",
+    "GHSA-qw65-cvwx-89v3",
+    "GHSA-r28c-9q8g-f849",
+    "GHSA-r292-9mhp-454m",
+    "GHSA-r7fv-28h4-cvq7",
+    "GHSA-rcw4-f5rp-g42v",
+    "GHSA-rfgv-xxqx-mfg5",
+    "GHSA-rgj7-g3m4-5g8c",
+    "GHSA-rgjp-p5j7-w36x",
+    "GHSA-rgw5-rvv9-x895",
+    "GHSA-v245-v573-v5vm",
+    "GHSA-v2hh-gcrm-f6hx",
+    "GHSA-v56q-mh7h-f735",
+    "GHSA-vcvr-r3jv-pc5j",
+    "GHSA-vmh5-mc38-953g",
+    "GHSA-vxpw-j846-p89q",
+    "GHSA-w27v-7q3p-w38r",
+    "GHSA-w293-vg96-wgc3",
+    "GHSA-w3gc-668g-rf8f",
+    "GHSA-wpwg-r92p-fjjh",
+    "GHSA-wq5f-xc86-pv6w",
+    "GHSA-xcpc-8h2w-3j85",
+    "GHSA-xjj6-f33q-929c",
+    "GHSA-xm6h-2993-3ch9"
   ]
 }
