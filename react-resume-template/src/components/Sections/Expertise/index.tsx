@@ -3,9 +3,9 @@ import { FC, memo } from 'react';
 import Reveal from '../../motion/Reveal';
 import { StaggerGroup, StaggerItem } from '../../motion/Stagger';
 
+import Skills from './Skills';
 import ImpactMetricsTile from './tiles/ImpactMetricsTile';
 import NowBuildingTile from './tiles/NowBuildingTile';
-import SkillsGridTile from './tiles/SkillsGridTile';
 
 const SHIPPING_SINCE = new Date('2022-05-01T00:00:00Z');
 
@@ -39,10 +39,8 @@ const Expertise: FC = memo(() => {
           <StaggerItem className="md:col-span-1 flex">
             <NowBuildingTile />
           </StaggerItem>
-          <StaggerItem className="md:col-span-3 flex">
-            <SkillsGridTile />
-          </StaggerItem>
         </StaggerGroup>
+        <Skills />
       </div>
     </section>
   );
