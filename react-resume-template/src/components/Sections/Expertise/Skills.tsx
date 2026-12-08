@@ -29,6 +29,8 @@ interface Technology {
   Icon: IconType;
   /** Tailwind text-color class carrying the brand color. */
   color: string;
+  /** URL to the technology's official documentation. */
+  href: string;
 }
 
 interface TechCategory {
@@ -40,45 +42,45 @@ const PROFESSIONAL_STACK: readonly TechCategory[] = [
   {
     title: 'Frontend',
     technologies: [
-      {name: 'TypeScript', Icon: SiTypescript, color: 'text-[#3178C6]'},
-      {name: 'React', Icon: FaReact, color: 'text-[#61DAFB]'},
-      {name: 'Vite', Icon: SiVite, color: 'text-[#646CFF]'},
-      {name: 'Tailwind CSS', Icon: SiTailwindcss, color: 'text-[#06B6D4]'},
+      {name: 'TypeScript', Icon: SiTypescript, color: 'text-[#3178C6]', href: 'https://www.typescriptlang.org/docs/'},
+      {name: 'React', Icon: FaReact, color: 'text-[#61DAFB]', href: 'https://react.dev/'},
+      {name: 'Vite', Icon: SiVite, color: 'text-[#646CFF]', href: 'https://vite.dev/'},
+      {name: 'Tailwind CSS', Icon: SiTailwindcss, color: 'text-[#06B6D4]', href: 'https://tailwindcss.com/docs/'},
     ],
   },
   {
     title: 'Backend',
     technologies: [
-      {name: 'Java', Icon: FaJava, color: 'text-[#E76F00]'},
-      {name: 'Spring Boot', Icon: SiSpringboot, color: 'text-[#6DB33F]'},
-      {name: 'Python', Icon: SiPython, color: 'text-[#3776AB]'},
-      {name: 'Node.js', Icon: FaNodeJs, color: 'text-[#339933]'},
+      {name: 'Java', Icon: FaJava, color: 'text-[#E76F00]', href: 'https://docs.oracle.com/en/java/'},
+      {name: 'Spring Boot', Icon: SiSpringboot, color: 'text-[#6DB33F]', href: 'https://docs.spring.io/spring-boot/'},
+      {name: 'Python', Icon: SiPython, color: 'text-[#3776AB]', href: 'https://docs.python.org/'},
+      {name: 'Node.js', Icon: FaNodeJs, color: 'text-[#339933]', href: 'https://nodejs.org/en/docs/'},
     ],
   },
   {
     title: 'Cloud & DevOps',
     technologies: [
-      {name: 'AWS', Icon: FaAws, color: 'text-[#FF9900]'},
-      {name: 'GitHub Actions', Icon: SiGithubactions, color: 'text-[#2088FF]'},
-      {name: 'CI/CD', Icon: VscGitPullRequest, color: 'text-primary'},
-      {name: 'OIDC / IAM', Icon: TbShieldLock, color: 'text-[#FF9900]'},
+      {name: 'AWS', Icon: FaAws, color: 'text-[#FF9900]', href: 'https://docs.aws.amazon.com/'},
+      {name: 'GitHub Actions', Icon: SiGithubactions, color: 'text-[#2088FF]', href: 'https://docs.github.com/en/actions'},
+      {name: 'CI/CD', Icon: VscGitPullRequest, color: 'text-primary', href: 'https://docs.github.com/en/actions/use-cases-and-examples/creating-an-example-workflow'},
+      {name: 'OIDC / IAM', Icon: TbShieldLock, color: 'text-[#FF9900]', href: 'https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect'},
     ],
   },
   {
     title: 'Testing & Quality',
     technologies: [
-      {name: 'Playwright', Icon: VscBeaker, color: 'text-[#2EAD33]'},
-      {name: 'Vitest', Icon: SiVitest, color: 'text-[#6E9F18]'},
-      {name: 'Jest', Icon: SiJest, color: 'text-[#C21325]'},
+      {name: 'Playwright', Icon: VscBeaker, color: 'text-[#2EAD33]', href: 'https://playwright.dev/docs/intro'},
+      {name: 'Vitest', Icon: SiVitest, color: 'text-[#6E9F18]', href: 'https://vitest.dev/'},
+      {name: 'Jest', Icon: SiJest, color: 'text-[#C21325]', href: 'https://jestjs.io/docs/getting-started'},
     ],
   },
   {
     title: 'AI & Automation',
     technologies: [
-      {name: 'LLM APIs', Icon: BsOpenai, color: 'text-[#10A37F]'},
-      {name: 'LangChain', Icon: SiLangchain, color: 'text-[#1C3C3C]'},
-      {name: 'GitHub Copilot', Icon: GoCopilot, color: 'text-foreground'},
-      {name: 'Claude Code', Icon: BsAnthropic, color: 'text-[#D97757]'},
+      {name: 'LLM APIs', Icon: BsOpenai, color: 'text-[#10A37F]', href: 'https://platform.openai.com/docs/'},
+      {name: 'LangChain', Icon: SiLangchain, color: 'text-[#1C3C3C]', href: 'https://python.langchain.com/docs/introduction/'},
+      {name: 'GitHub Copilot', Icon: GoCopilot, color: 'text-foreground', href: 'https://docs.github.com/en/copilot'},
+      {name: 'Claude Code', Icon: BsAnthropic, color: 'text-[#D97757]', href: 'https://docs.anthropic.com/en/docs/claude-code/overview'},
     ],
   },
 ];
@@ -86,15 +88,15 @@ const PROFESSIONAL_STACK: readonly TechCategory[] = [
 const CREATIVE_STACK: TechCategory = {
   title: 'Creative & Game Projects',
   technologies: [
-    {name: 'Unreal Engine', Icon: SiUnrealengine, color: 'text-foreground'},
-    {name: 'Unity', Icon: SiUnity, color: 'text-foreground'},
-    {name: 'Adobe Premiere', Icon: FaFilm, color: 'text-[#9999FF]'},
+    {name: 'Unreal Engine', Icon: SiUnrealengine, color: 'text-foreground', href: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/'},
+    {name: 'Unity', Icon: SiUnity, color: 'text-foreground', href: 'https://docs.unity.com/'},
+    {name: 'Adobe Premiere', Icon: FaFilm, color: 'text-[#9999FF]', href: 'https://helpx.adobe.com/premiere-pro/user-guide.html'},
   ],
 };
 
 const CATEGORY_HEADING = 'text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground';
 
-const LOGO_HOVER =
+const ITEM_HOVER =
   'motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:-translate-y-1';
 
 const headingId = (title: string): string => `tools-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -102,10 +104,16 @@ const headingId = (title: string): string => `tools-${title.toLowerCase().replac
 // Fixed four-column grid so logos line up across every category, on every screen size.
 const TechList: FC<{category: TechCategory}> = ({category}) => (
   <ul aria-labelledby={headingId(category.title)} className="grid grid-cols-4 gap-x-3 gap-y-8">
-    {category.technologies.map(({name, Icon, color}) => (
-      <li className="group flex flex-col items-center gap-3 text-center" key={name}>
-        <Icon aria-hidden className={cn('size-9 shrink-0 sm:size-10', color, LOGO_HOVER)} />
-        <span className="text-xs font-semibold text-balance text-foreground/80 sm:text-sm">{name}</span>
+    {category.technologies.map(({name, Icon, color, href}) => (
+      <li key={name}>
+        <a
+          className="group flex cursor-pointer flex-col items-center gap-3 text-center"
+          href={href}
+          rel="noopener noreferrer"
+          target="_blank">
+          <Icon aria-hidden className={cn('size-9 shrink-0 sm:size-10', color, ITEM_HOVER)} />
+          <span className={cn('text-xs font-semibold text-balance text-foreground/80 sm:text-sm', ITEM_HOVER)}>{name}</span>
+        </a>
       </li>
     ))}
   </ul>
