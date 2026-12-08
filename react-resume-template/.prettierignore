@@ -1,5 +1,7 @@
 # Prettier also skips everything in .gitignore (.next, coverage, next-env.d.ts).
 pnpm-lock.yaml
+# Local Codex memory files are not project source and are intentionally untracked.
+.remember/
 # Written by next-sitemap during `pnpm build`.
 public/robots.txt
 public/sitemap*.xml

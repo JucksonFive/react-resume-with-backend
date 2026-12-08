@@ -4,20 +4,8 @@ import GithubIcon from '../components/Icon/GithubIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
 import getAge from '../functions/calculateMyAge';
 import testimonialImage from '../images/testimonial.webp';
-import {About, HomepageMeta, Social, TestimonialSection} from './dataDef';
-
-/**
- * Page meta data
- */
-export const homePageMeta: HomepageMeta = {
-  title: 'Jukka-Pekka Lappalainen | Full Stack Developer | Nurmijärvi, Finland',
-  description:
-    'Jukka-Pekka Lappalainen — Full Stack Developer based in Nurmijärvi, Finland. Experienced in React, TypeScript, Python, Java, AWS, and ethical hacking. Explore my portfolio and get in touch.',
-  author: 'Jukka-Pekka Lappalainen',
-  keywords:
-    'Jukka-Pekka Lappalainen, Full Stack Developer, React, TypeScript, Python, Java, AWS, Nurmijärvi, Finland, portfolio, software engineer, web developer, ethical hacking',
-  ogImageUrl: 'https://www.jukkis.eu/api/og?v=2',
-};
+import {About, Social, TestimonialSection} from './dataDef';
+import {profile} from './profile';
 
 /**
  * Section definition
@@ -25,6 +13,7 @@ export const homePageMeta: HomepageMeta = {
 export const SectionId = {
   Hero: 'hero',
   About: 'about',
+  Contact: 'contact',
   Expertise: 'expertise',
   Projects: 'projects',
   Stats: 'stats',
@@ -37,13 +26,20 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
  * About section
  */
 export const aboutData: About = {
-  description: `I am an enthusiastic and experienced full-stack developer with a passion for creating innovative solutions. With a solid educational background in ICT, I have cultivated a diverse skill set that spans programming languages, frameworks, and problem-solving techniques.\n
-  I dedicate my spare time to honing my programming skills and working on various personal projects. Beyond programming, I bring a unique perspective to my work, thanks to my extensive experience as a sound engineer. This background has exposed me to both software and hardware aspects, fostering a disciplined approach to troubleshooting and problem-solving.\n\n Feel free to explore my portfolio and get in touch if you're interested in partnering on an exciting venture or if you have any inquiries. Let's create something extraordinary together!`,
+  // Paragraphs are separated by blank lines; the first one is the terminal's lead.
+  // Every phrase in `profile.services` and `KNOWS_ABOUT_TOPICS` (src/seo/structuredData.ts)
+  // must appear here verbatim, because structured data may only claim what the page shows.
+  description: [
+    `I'm a full-stack developer based in ${profile.location.locality}, ${profile.location.countryName}. I build web applications end to end: TypeScript and React on the frontend, Java with Spring Boot, Python and Node.js on the backend. I have been shipping production software since 2022.`,
+    'My day-to-day stack also covers AWS, CI/CD pipelines with GitHub Actions and OIDC-based IAM roles, and test automation with Playwright, Vitest and Jest. I use AI coding tools such as Claude Code and GitHub Copilot as part of my development workflow.',
+    `I studied ${profile.education.field} at the ${profile.education.institution} and have a background in ethical hacking, covering web and system security. I also have extensive experience in sound engineering, which exposed me to both hardware and software and taught me to troubleshoot methodically.`,
+    "I'm available for freelance and consulting work in full-stack web application development, AWS cloud and CI/CD pipelines, and test automation. Get in touch by email or through the chat button.",
+  ].join('\n\n'),
   aboutItems: [
-    {label: 'Location', text: 'Nurmijärvi', Icon: MapIcon},
+    {label: 'Location', text: `${profile.location.locality}, ${profile.location.countryName}`, Icon: MapIcon},
     {label: 'Age', text: getAge('05/25/1988'), Icon: CalendarIcon},
-    {label: 'Study', text: 'University of Jyväskylä', Icon: AcademicCapIcon},
-    {label: 'Employment', text: 'Fullstack Developer', Icon: BuildingOfficeIcon},
+    {label: 'Study', text: `${profile.education.field}, ${profile.education.institution}`, Icon: AcademicCapIcon},
+    {label: 'Employment', text: `${profile.jobTitle} · freelance & consulting`, Icon: BuildingOfficeIcon},
   ],
 };
 
@@ -80,6 +76,6 @@ export const testimonial: TestimonialSection = {
  * Social items
  */
 export const socialLinks: Social[] = [
-  {label: 'Github', Icon: GithubIcon, href: 'https://github.com/JucksonFive'},
-  {label: 'LinkedIn', Icon: LinkedInIcon, href: 'https://www.linkedin.com/in/jukka-pekka-lappalainen-0365001a7/'},
+  {label: 'Github', Icon: GithubIcon, href: profile.links.github},
+  {label: 'LinkedIn', Icon: LinkedInIcon, href: profile.links.linkedin},
 ];

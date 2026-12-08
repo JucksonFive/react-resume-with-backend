@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react';
-import {defineConfig} from 'vitest/config';
+import {configDefaults, defineConfig} from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
@@ -11,6 +11,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    // Needs a production build and a running server; run with `pnpm test:seo`.
+    exclude: [...configDefaults.exclude, 'src/seo/production/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
@@ -22,6 +24,7 @@ export default defineConfig({
       include: [
         'src/functions/**',
         'src/lib/**',
+        'src/seo/*.ts',
         'src/hooks/useInterval.ts',
         'src/hooks/useWindow.ts',
         'src/hooks/useDetectOutsideClick.ts',

@@ -130,4 +130,34 @@ describe('usePortfolioItems', () => {
 
     expect(result.current.error).toBeNull();
   });
+
+  describe('with prerendered items', () => {
+    it('renders them immediately without requesting them again', () => {
+      const prerendered = [item('prerendered', '2026-01-01T00:00:00Z')];
+
+      const {result} = renderHook(() => usePortfolioItems(prerendered));
+
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.data).toBe(prerendered);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('treats an empty prerendered list as loaded rather than missing', () => {
+      const {result} = renderHook(() => usePortfolioItems([]));
+
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.data).toEqual([]);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('still fetches fresh items on an explicit refetch', async () => {
+      fetchMock.mockResolvedValue([item('fresh', '2026-02-01T00:00:00Z')]);
+      const {result} = renderHook(() => usePortfolioItems([item('prerendered', '2026-01-01T00:00:00Z')]));
+
+      act(() => result.current.refetch());
+
+      await waitFor(() => expect(result.current.data.map(i => i.title)).toEqual(['fresh']));
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
 });

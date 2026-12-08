@@ -17,6 +17,7 @@
     "start": "next start",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:seo": "vitest run --config vitest.seo.config.ts",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm knip && pnpm test:coverage && pnpm build:verify"

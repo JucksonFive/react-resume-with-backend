@@ -1,6 +1,8 @@
 import {ImageResponse} from 'next/og';
 import {NextRequest} from 'next/server';
 
+import {profile} from '../../data/profile';
+
 export const config = {
   runtime: 'edge',
 };
@@ -18,9 +20,9 @@ const TECH = ['React', 'TypeScript', 'Python', 'AWS', 'Java'];
 
 export default async function handler(req: NextRequest): Promise<ImageResponse> {
   const {searchParams} = new URL(req.url);
-  const title = searchParams.get('title') || 'Jukka-Pekka Lappalainen';
-  const role = searchParams.get('role') || 'Full Stack Developer';
-  const location = searchParams.get('location') || 'Nurmijärvi, Finland';
+  const title = searchParams.get('title') || profile.name;
+  const role = searchParams.get('role') || profile.jobTitle;
+  const location = searchParams.get('location') || `${profile.location.locality}, ${profile.location.countryName}`;
 
   const [regular, bold] = await Promise.all([interRegular, interBold]);
 
@@ -104,7 +106,7 @@ export default async function handler(req: NextRequest): Promise<ImageResponse> 
               boxShadow: '0 0 12px #22c55e',
             }}
           />
-          <span>Available for work</span>
+          <span>Available for freelance &amp; consulting</span>
         </div>
       </div>
 

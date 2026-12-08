@@ -1,103 +1,76 @@
-import {NextPage} from 'next';
 import Head from 'next/head';
-import {memo} from 'react';
+import {memo, type ReactElement, type ReactNode} from 'react';
 
-import {HomepageMeta} from '../../data/dataDef';
+import {profile} from '../../data/profile';
+import {type JsonLdGraph, serializeJsonLd} from '../../seo/jsonLd';
+import type {PageMeta} from '../../seo/metadata';
+import {OPEN_GRAPH_LOCALE, SITE_NAME, toAbsoluteUrl} from '../../seo/site';
 
-const SITE_URL = 'https://www.jukkis.eu';
+type PageProps = Readonly<{
+  meta: PageMeta;
+  structuredData?: JsonLdGraph;
+  children: ReactNode;
+}>;
 
-const Page: NextPage<HomepageMeta> = memo(({children, title, description, author, keywords, ogImageUrl}) => {
-  const personJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Jukka-Pekka Lappalainen',
-    url: SITE_URL,
-    jobTitle: 'Full Stack Developer',
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Self-employed',
-    },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Nurmijärvi',
-      addressCountry: 'FI',
-    },
-    alumniOf: {
-      '@type': 'CollegeOrUniversity',
-      name: 'University of Jyväskylä',
-    },
-    knowsAbout: [
-      'React',
-      'TypeScript',
-      'Python',
-      'Java',
-      'AWS',
-      'Full Stack Development',
-      'Ethical Hacking',
-      'Audio Engineering',
-    ],
-    sameAs: ['https://github.com/Hizaguru', 'https://www.linkedin.com/in/jukka-pekka-lappalainen-0365001a7/'],
-  };
-
-  const websiteJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: title,
-    url: SITE_URL,
-    description,
-    author: {
-      '@type': 'Person',
-      name: author,
-    },
-  };
+/**
+ * Page shell that renders all `<head>` metadata from one `PageMeta` object.
+ *
+ * Indexable pages get a canonical URL plus Open Graph and Twitter tags pointing
+ * at it; `noindex` pages (no `canonicalPath`) get neither, so they never compete
+ * with the canonical page. JSON-LD is serialized with script-safe escaping.
+ *
+ * @param props - Page metadata, optional JSON-LD graph and the page content.
+ * @returns The head tags followed by the page content.
+ */
+const Page = memo(({meta, structuredData, children}: PageProps): ReactElement => {
+  const {title, description, robots, canonicalPath, openGraphImage} = meta;
+  const canonicalUrl = canonicalPath === undefined ? undefined : toAbsoluteUrl(canonicalPath);
 
   return (
     <>
       <Head>
         <title>{title}</title>
         <meta content={description} name="description" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="author" content={author} />
-        <meta name="keywords" content={keywords} />
+        <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+        <meta content={profile.name} name="author" />
+        <meta content={robots} name="robots" />
+        <meta content="#515455" name="theme-color" />
 
-        {/* Canonical */}
-        <link rel="canonical" href={SITE_URL} />
-
-        {/* Open Graph */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={SITE_URL} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:site_name" content="Jukka-Pekka Lappalainen | Portfolio" />
-        <meta property="og:locale" content="en_US" />
-        {ogImageUrl && (
+        {canonicalUrl ? (
           <>
-            <meta property="og:image" content={ogImageUrl} />
-            <meta property="og:image:width" content="1200" />
-            <meta property="og:image:height" content="630" />
-            <meta property="og:image:alt" content="Jukka-Pekka Lappalainen — Full Stack Developer" />
+            <link href={canonicalUrl} rel="canonical" />
+
+            <meta content="website" property="og:type" />
+            <meta content={canonicalUrl} property="og:url" />
+            <meta content={title} property="og:title" />
+            <meta content={description} property="og:description" />
+            <meta content={SITE_NAME} property="og:site_name" />
+            <meta content={OPEN_GRAPH_LOCALE} property="og:locale" />
+
+            <meta content="summary_large_image" name="twitter:card" />
+            <meta content={title} name="twitter:title" />
+            <meta content={description} name="twitter:description" />
           </>
-        )}
+        ) : null}
 
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+        {canonicalUrl && openGraphImage ? (
+          <>
+            <meta content={openGraphImage.url} property="og:image" />
+            <meta content={String(openGraphImage.width)} property="og:image:width" />
+            <meta content={String(openGraphImage.height)} property="og:image:height" />
+            <meta content={openGraphImage.alt} property="og:image:alt" />
+            <meta content={openGraphImage.url} name="twitter:image" />
+            <meta content={openGraphImage.alt} name="twitter:image:alt" />
+          </>
+        ) : null}
 
-        {/* Additional SEO */}
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="theme-color" content="#515455" />
+        <link href="/images/tabs.png" rel="icon" sizes="512x512" type="image/png" />
+        <link href="/images/tabs.png" rel="apple-touch-icon" />
+        <link href="/site.webmanifest" key="siteManifest" rel="manifest" />
 
-        {/* Favicon & Manifest */}
-        <link rel="shortcut icon" href="/images/tabs.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/images/tabs.png" />
-        <link rel="apple-touch-icon" href="/images/tabs.png" />
-        <link href="/site.webmanifest" rel="manifest" key="siteManifest" />
-
-        {/* JSON-LD Structured Data */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(personJsonLd)}} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(websiteJsonLd)}} />
+        {structuredData ? (
+          <script dangerouslySetInnerHTML={{__html: serializeJsonLd(structuredData)}} type="application/ld+json" />
+        ) : null}
       </Head>
       {children}
     </>

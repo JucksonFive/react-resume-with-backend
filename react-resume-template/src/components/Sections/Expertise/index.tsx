@@ -1,19 +1,11 @@
 import {FC, memo} from 'react';
 
+import {SHIPPING_SINCE, yearsSince} from '../../../functions/yearsSince';
 import Reveal from '../../motion/Reveal';
 import {StaggerGroup, StaggerItem} from '../../motion/Stagger';
 import Skills from './Skills';
 import ImpactMetricsTile from './tiles/ImpactMetricsTile';
 import NowBuildingTile from './tiles/NowBuildingTile';
-
-const SHIPPING_SINCE = new Date('2022-05-01T00:00:00Z');
-
-const yearsSince = (from: Date): number => {
-  const now = new Date();
-  const diffMs = now.getTime() - from.getTime();
-  const years = diffMs / (1000 * 60 * 60 * 24 * 365.25);
-  return Math.max(0, Math.floor(years));
-};
 
 const Expertise: FC = memo(() => {
   const years = yearsSince(SHIPPING_SINCE);

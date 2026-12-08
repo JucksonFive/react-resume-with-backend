@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 
 import {client} from '../client';
 import {SanityImage} from '../data/dataDef';
+import {PROFILE_QUERY} from '../lib/homeContent';
 
 interface UseProfileImageResult {
   image: SanityImage | null;
@@ -9,16 +10,30 @@ interface UseProfileImageResult {
   error: Error | null;
 }
 
-const useProfileImage = (): UseProfileImageResult => {
-  const [image, setImage] = useState<SanityImage | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+/**
+ * Provides the profile photo shown on the About section's polaroid sticker.
+ *
+ * A prerendered value (including `null`, meaning "no profile document") is used
+ * as-is without a request. Only when nothing was prerendered (`undefined`) is
+ * the photo fetched in the browser.
+ *
+ * @param initialImage - Photo prerendered by `getStaticProps`; `undefined` when unavailable.
+ * @returns The photo, loading and error state.
+ */
+const useProfileImage = (initialImage?: SanityImage | null): UseProfileImageResult => {
+  const hasInitialImage = initialImage !== undefined;
+  const [image, setImage] = useState<SanityImage | null>(initialImage ?? null);
+  const [isLoading, setIsLoading] = useState<boolean>(!hasInitialImage);
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
+    if (hasInitialImage) {
+      return;
+    }
+
     let cancelled = false;
-    const query = '*[_type == "profile"]';
     client
-      .fetch<SanityImage[]>(query)
+      .fetch<SanityImage[]>(PROFILE_QUERY)
       .then(data => {
         if (cancelled) return;
         setImage(data?.[0] ?? null);
@@ -32,7 +47,7 @@ const useProfileImage = (): UseProfileImageResult => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [hasInitialImage]);
 
   return {image, isLoading, error};
 };
