@@ -1,108 +1,102 @@
-# Agent Instructions
+# Agent instructions
 
-This file is the entry point for coding agents and human contributors. It defines how work is done; `CONVENTIONS.md` holds the universal coding rules; `.github/instructions/*.instructions.md` hold domain rules. Each rule has exactly one canonical location.
+Entry point for AI coding agents and human contributors. This file owns the **workflow**; [`CONVENTIONS.md`](CONVENTIONS.md) owns the **coding conventions**. Each rule has one canonical location — reference it instead of restating it.
 
-**Priority:** correctness and security > clear responsibility boundaries > readability > consistency > brevity. When instructions conflict, follow the higher-priority one and disclose the conflict in your report.
+**Priority when rules conflict:** correctness and security > accessibility and accurate content > readability > consistency > brevity. Follow the higher-priority rule and mention the conflict in your report.
 
-<!-- BEGIN:nextjs-agent-rules -->
+## Project
 
-## This is NOT the Next.js you know
+A public personal CV and developer portfolio for Jukka-Pekka Lappalainen, served at `https://www.jukkis.eu`.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-## Agent responsibilities
-
-- Deliver the smallest complete change that solves the request; keep application behaviour unchanged unless a change is requested.
-- Use the repository as the source of truth. Reuse existing helpers, schemas and patterns before adding new ones.
-- Never weaken a check, hook, assertion, coverage threshold, network guard or authorization rule to obtain a green result.
-- Report outcomes faithfully: name every check that failed, was skipped or ran against a different revision.
-
-## Task workflow
-
-1. **Classify the request.** Questions, explanations, reviews and design discussions without code changes need no Jira issue or branch. For implementation, decide whether it is new work or incremental to an existing PR ([GitWorkflow](.github/instructions/GitWorkflow.instructions.md)).
-2. **Load instructions.** Before modifying code, read `CONVENTIONS.md`, then every instruction file the routing table selects. Re-run this step when the task's scope grows into another row.
-3. **Inspect.** Read the code you will change, its callers, contracts and existing tests, and the reference implementations named in the selected instruction files.
-4. **Implement** with focused tests for changed behaviour, including relevant failure paths.
-5. **Verify** as described below.
-6. **Deliver** through a feature branch and PR; never commit or push to `main`.
-7. **Report** what changed, why, which checks passed for which revision, and any remaining risk.
-
-## Instruction routing
-
-Read only the rows that match the task. A path-specific file also applies whenever you edit a file matching its `applyTo` frontmatter.
-
-| Task | Read |
+| Path | What it is |
 | --- | --- |
-| Any code change | `CONVENTIONS.md`, [TypeScript](.github/instructions/TypeScript.instructions.md), [FunctionalProgramming](.github/instructions/FunctionalProgramming.instructions.md) |
-| New module, feature folder, file move, cross-feature import | [Architecture](.github/instructions/Architecture.instructions.md) |
-| Type or model placed in, or moved to, a shared location | [SharedModels](.github/instructions/SharedModels.instructions.md), [Architecture](.github/instructions/Architecture.instructions.md) |
-| Business rule, domain model, row/DTO mapper | [DomainLayer](.github/instructions/DomainLayer.instructions.md) |
-| React component or hook | [React](.github/instructions/React.instructions.md), [Localization](.github/instructions/Localization.instructions.md), [Styling](.github/instructions/Styling.instructions.md) |
-| Page, layout, route handler, proxy, server/client boundary | [NextJS](.github/instructions/NextJS.instructions.md) |
-| API endpoint, webhook, client request module, Zod schema | [Api](.github/instructions/Api.instructions.md), [Security](.github/instructions/Security.instructions.md), [NextJS](.github/instructions/NextJS.instructions.md) |
-| SQL, migration, RLS, database access | [Database](.github/instructions/Database.instructions.md), [Security](.github/instructions/Security.instructions.md) |
-| Auth, payments, credits, uploads, secrets, external services | [Security](.github/instructions/Security.instructions.md) |
-| User-visible text | [Localization](.github/instructions/Localization.instructions.md) |
-| Unit, integration or contract test | [Testing](.github/instructions/Testing.instructions.md) |
-| Playwright test | [E2ETesting](.github/instructions/E2ETesting.instructions.md), [Testing](.github/instructions/Testing.instructions.md) |
-| Bundle size, 3D viewer, images, Lighthouse | [Performance](.github/instructions/Performance.instructions.md) |
-| Branch, commit, PR, Jira, worktree | [GitWorkflow](.github/instructions/GitWorkflow.instructions.md) |
-| Changing any instruction file | This file's maintenance rules |
+| `react-resume-template/` | The website: Next.js 16 **Pages Router**, React 19, TypeScript, Tailwind CSS v4, Vitest. Statically generated pages, CMS content fetched from Sanity in the browser, two API routes (`/api/chat`, `/api/og`). Deployed by Vercel. |
+| `backend/` | Sanity Studio (content schemas for profile, portfolio items and header). Deployed to Sanity with `pnpm deploy` — only on explicit request. |
+| `package.json` (root) | Repository-level commands only; it has no dependencies. Each package keeps its own `pnpm-lock.yaml`. |
+| `scripts/check-docs.mjs` | Fails when documentation references files or scripts that do not exist. |
 
-## Ambiguous requirements
+The site is small by design. Do **not** introduce authentication, databases, new backend services, state-management or data-fetching libraries, or other infrastructure without an actual requirement from the user.
 
-- Resolve ambiguity from the request, the code, existing tests and these instructions before asking.
-- Ask only when the answer changes the implementation and no safe default exists: product behaviour, public contracts, data migrations, money, credits, security and anything destructive or outward-facing.
-- When proceeding on an assumption, state it in the report and PR description.
-- When instructions contradict the implementation, investigate which one is correct. Report the contradiction and fix the instruction or the code in a focused change; never silently follow either.
+## Instruction files
+
+| File | Scope |
+| --- | --- |
+| [`CONVENTIONS.md`](CONVENTIONS.md) | Canonical engineering conventions (TypeScript, React, styling, testing, accessibility, SEO, security, performance). |
+| [`.github/instructions/`](.github/instructions/) | Path-specific additions, applied automatically by Copilot via `applyTo` and read manually by other agents when touching those paths: API routes, the Sanity Studio and professional content. |
+| [`.github/agents/`](.github/agents/) | Copilot custom agents (accessibility, designer, frontend-dev). They defer to this file and `CONVENTIONS.md`. |
+| `react-resume-template/AGENTS.md` | Written and kept current by `next dev`. Its Next.js blocks apply to the website package; everything else is defined here. |
+
+## Workflow
+
+**Before implementation**
+
+1. Read this file, `CONVENTIONS.md` and every `.github/instructions/*.instructions.md` whose `applyTo` matches the files you will touch.
+2. Read the code you will change, its callers and its tests. Find the existing component, hook, helper or pattern that already solves part of the task.
+3. For Next.js APIs, read the matching guide under `react-resume-template/node_modules/next/dist/docs/` — this Next.js version differs from older releases.
+4. Choose the smallest maintainable change. Keep application behaviour and visual appearance unchanged unless the task asks otherwise.
+
+**During implementation**
+
+1. Follow `CONVENTIONS.md`; reuse existing components, hooks and utilities.
+2. Keep the change scoped to the task; no drive-by refactors.
+3. Preserve accessibility, security, performance and the SEO infrastructure (`CONVENTIONS.md` §12–§15).
+4. Add or update focused tests for changed behaviour, including failure paths.
+5. Remove code, exports and dependencies your change made unused.
+
+**After implementation**
+
+1. Review the complete diff (`git diff`) as a reviewer would, using the checklist in `CONVENTIONS.md` §17.
+2. Run targeted checks while iterating (`pnpm test`, `pnpm lint`, `pnpm knip` inside the package).
+3. Run `pnpm verify:full` from the repository root. It includes Knip.
+4. Fix every failure your change introduced and rerun `pnpm verify:full` until it passes.
+5. Report what changed, why, and the actual verification results.
+
+A task is complete only when `pnpm verify:full` has passed on the final state of the code. If it cannot run, report the blocker and which checks did not run. Never claim a check passed without running it, and never bypass, weaken or skip a check (`--no-verify`, lowered thresholds, broad ignores, disabled rules) to get a green result. Distinguish pre-existing failures from new ones.
 
 ## Verification
 
-**COMMIT → FAST · PUSH → FAST · CREATE PR → FULL · PR CI → QUALITY + SECURITY**
+Run from the repository root after `pnpm install:all` (Node from `.nvmrc`, pnpm from `packageManager`):
 
-- Husky `pre-commit` and `pre-push` run `pnpm verify:fast`. Rely on them; when no commit or push happens, run `pnpm verify:fast` explicitly before reporting work as verified. Never use `--no-verify` and never change hooks to save time.
-- `verify:fast` requires `origin/main` to be an ancestor of `HEAD`, then runs format/lint (including the localized-copy and instruction-integrity checks), Knip, SQL tool tests and SQL lint, TypeScript and the fast design-generation unit gate. If the freshness check fails, update the branch first.
-- Before opening a PR, run the PrintQualityGate regression and then `pnpm verify:full` on the final clean `HEAD`:
+| Command | Runs |
+| --- | --- |
+| `pnpm verify:full` | **Mandatory final gate.** `pnpm check:docs`, then `pnpm verify:frontend`, then `pnpm verify:backend`. |
+| `pnpm verify:frontend` | In `react-resume-template/`: `format:check` → `lint` → `typecheck` → `knip` → `test:coverage` → `build`. |
+| `pnpm verify:backend` | In `backend/`: `format:check` → `lint` → `typecheck` → `knip` → `build`. |
+| `pnpm check:docs` | Documentation references, `applyTo` globs and `packageManager` pins. |
 
-  ```bash
-  pnpm test -- src/features/design-generation/print-quality-gate.test.ts -t "checks actual transparent pixels rather than only the alpha channel"
-  pnpm verify:full
-  ```
+- The scripts are non-interactive, never modify source files and stop at the first failing stage with a non-zero exit code. Fix formatting with `pnpm format` inside the package.
+- The website build inside `verify` uses a placeholder Sanity project ID, so verification never depends on live CMS data or local secrets.
+- CI (`.github/workflows/ci.yml`) runs the same `pnpm verify:full`, then `pnpm lighthouse` (accessibility and SEO scores, needs Chrome) and `pnpm audit:deps` (known-vulnerability gate, needs network). Run those two locally only when relevant; report local and CI results separately.
+- Tests must never reach live services, paid APIs or production data.
 
-  `verify:full` adds coverage, production Knip, the isolated build, Lighthouse and diff-aware Semgrep. Rerun it if source or configuration changes after a passing run.
-- Playwright is excluded from `verify:fast` and `verify:full`. Run `pnpm test:e2e` or `pnpm verify:e2e` only when explicitly required.
-- Runs write `summary.txt`, `summary.json` and `failures.json` under `.verify/runs/<id>/`; `.verify/latest` points to the newest run. On success read only the summary. On failure start from `.verify/latest/failures.json`, read a short log excerpt only if needed, rerun the affected stage (`pnpm verify:unit`, `pnpm verify:security`) and rerun the full gate after the fix. Never stream full logs, traces or reports into agent context.
-- Automated tests must never reach paid AI APIs, production data or live services. The guarded runners and their rules are canonical in [Testing](.github/instructions/Testing.instructions.md); `pnpm test:e2e:live` runs only with separate explicit authorization.
-- Local hooks and `pnpm pr:create` do not replace GitHub CI. Report local and CI results separately.
+## Security boundaries
 
-## Definition of done
+- Never commit secrets. Anything prefixed `NEXT_PUBLIC_` is shipped to every visitor's browser.
+- Server-only secrets (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) are read only in `react-resume-template/src/pages/api/`.
+- Stop and ask before changing the contact/chat flow's abuse controls, handling of visitor data, analytics, deployment configuration, or anything that touches production content in Sanity.
+- Never run `pnpm deploy` (Sanity) or trigger a deployment unless explicitly asked.
 
-1. The selected instruction files were followed and existing code and architecture were reused.
-2. Changed behaviour has focused tests, including relevant failure paths. Documentation-only or behaviour-preserving changes need appropriately scoped verification, not invented tests.
-3. The final diff passes the self-review checklist in `CONVENTIONS.md` §6.
-4. Required verification passed for the exact reported revision, or the report names what was not run and why.
-5. No new lint findings, suppressions or disabled checks were introduced to silence a failure.
+## Dependencies
 
-Keep completion reports concise: what changed, why, which checks passed, and remaining risks or limitations.
+- Use pnpm with the committed lockfile of the package you change; never another package manager.
+- Add a dependency only when no installed package or a few lines of code solve the problem. Explain the reason in the report and PR.
+- Remove dependencies that become unused; Knip enforces this.
+- Upgrades are separate tasks unless the user asks otherwise. Next.js may print upgrade reminders during `next dev`/`next build`: report them to the user instead of acting on them during unrelated work.
 
-## Instruction maintenance
+## Documentation
 
-- Add a new convention to its single canonical file: universal rules to `CONVENTIONS.md`, domain rules to the matching instruction file, process rules to this file or GitWorkflow. Reference a rule instead of restating it.
-- Architectural changes, renamed scripts and file moves must update the affected instructions and their references in the same change.
-- Evaluate every new mandatory rule for automated enforcement (Oxlint, TypeScript, Knip, a repository check or a test) and record its status in the instruction file's **Enforcement** section. Claim enforcement only after verifying it.
-- Instructions describe the actual implementation. Reference real files instead of long generic examples, and record known gaps explicitly instead of documenting unfinished work as established architecture.
-- `§` references always mean `CONVENTIONS.md` sections.
-- `scripts/check-instructions.mjs` (part of `pnpm lint` and `pnpm verify:fast`) validates frontmatter, `applyTo` globs, routing, referenced files, `pnpm` scripts, section references and duplicated rules. Fix the instruction, not the check.
-- When following up on an existing PR, never rewrite its title or description; append to it as described in GitWorkflow.
+- Update the affected document in the same change when behaviour, commands, scripts, file locations or conventions change: this file, `CONVENTIONS.md`, `.github/instructions/`, `.github/agents/`, the package READMEs or `react-resume-template/MOTION-SYSTEM.md`.
+- Instructions describe the actual implementation. Reference real files, record known gaps explicitly and add new conventions to their single canonical file. `pnpm check:docs` rejects references to missing files and scripts.
+- Prefer automated enforcement (TypeScript, ESLint, Prettier, Knip, tests) for new conventions and record the mechanism in the enforcement table of `CONVENTIONS.md`.
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+## Content
 
-## Next.js upgrade reminders
+The site presents a real person. Never fabricate or embellish experience, qualifications, employers, project metrics or testimonials, and never expose confidential employer or client information. Content rules are in [Content](.github/instructions/Content.instructions.md).
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+## Git
 
-<!-- END:nextjs-agent-upgrade -->
+- Do not commit, push, open pull requests or deploy unless explicitly asked.
+- Work on a branch, never directly on `master`. Branch names: `<type>/<short-kebab-description>` with `feat`, `fix`, `refactor`, `chore`, `docs`, `ci` or `test`.
+- Commit subjects are short, imperative English. Never use `--no-verify`; force-push only with `--force-with-lease`.
+- Isolate parallel work in a separate worktree (`git worktree add -b <branch> ../react-resume-with-backend-<topic> origin/master`) and never disturb uncommitted work in another checkout.
+- A PR description states the change, the reasoning, the verification results (local and CI separately) and known limitations.

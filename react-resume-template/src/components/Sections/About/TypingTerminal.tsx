@@ -1,11 +1,11 @@
 'use client';
 
 import {useReducedMotion} from 'framer-motion';
-import {FC, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {FC, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState} from 'react';
 
 export type TerminalLine = string | {prefix?: string; text: string};
 
-export interface TypingTerminalProps {
+interface TypingTerminalProps {
   lines: TerminalLine[];
   /** Typing speed (characters per second). Default ~55. */
   charsPerSecond?: number;
@@ -47,8 +47,7 @@ const TypingTerminal: FC<TypingTerminalProps> = ({
   const [done, setDone] = useState(false);
 
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+  const notifyComplete = useEffectEvent((): void => onComplete?.());
 
   const instant = shouldReduceMotion;
   const typing = start && !instant;
@@ -58,6 +57,7 @@ const TypingTerminal: FC<TypingTerminalProps> = ({
   // resuming mid-way.
   useEffect(() => {
     if (!typing) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the typing state machine when the parent stops it; the reset must follow the prop change, not run during render
       setLineIndex(0);
       setCharIndex(0);
       setDone(false);
@@ -91,8 +91,9 @@ const TypingTerminal: FC<TypingTerminalProps> = ({
         setCharIndex(0);
       }, lineDelay * 1000);
     } else if (!done) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- final step of the timer-driven state machine; every other step is scheduled from this same effect
       setDone(true);
-      onCompleteRef.current?.();
+      notifyComplete();
     }
 
     return () => {
@@ -219,5 +220,4 @@ const TypingTerminal: FC<TypingTerminalProps> = ({
 
 TypingTerminal.displayName = 'TypingTerminal';
 
-export default TypingTerminal;
 export {TypingTerminal};

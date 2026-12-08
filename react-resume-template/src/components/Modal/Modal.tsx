@@ -1,5 +1,6 @@
 import React, {useEffect, useRef} from 'react';
 import {CSSTransition} from 'react-transition-group';
+
 import ReactPortal from './ReactPortal';
 
 type Props = {
@@ -75,7 +76,7 @@ const Modal: React.FC<Props> = ({isOpen, children, handleClose, onExited, ariaLa
         classNames="modal"
         nodeRef={nodeRef}
         onExited={onExited}>
-        <div ref={nodeRef} className="modal" onMouseDown={handleBackdropClick}>
+        <div ref={nodeRef} className="modal" role="presentation" onMouseDown={handleBackdropClick}>
           <span className="modal-spotlight" aria-hidden="true" />
           <dialog ref={dialogRef} className="modal-content" open aria-modal="true" aria-label={ariaLabel}>
             <button

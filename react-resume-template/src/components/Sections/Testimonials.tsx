@@ -1,8 +1,8 @@
 import classNames from 'classnames';
-import { FC, memo, UIEventHandler, useCallback, useEffect, useRef, useState } from 'react';
+import {FC, memo, UIEventHandler, useCallback, useEffect, useRef, useState} from 'react';
 
-import { SectionId, testimonial } from '../../data/data';
-import type { Testimonial } from '../../data/dataDef';
+import {SectionId, testimonial} from '../../data/data';
+import type {Testimonial} from '../../data/dataDef';
 import useInterval from '../../hooks/useInterval';
 import useWindow from '../../hooks/useWindow';
 import QuoteIcon from '../Icon/QuoteIcon';

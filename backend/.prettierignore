@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+# Build and `sanity dev` output (ignored in the repository-root .gitignore,
+# which Prettier does not read from this directory).
+dist/
+.sanity/

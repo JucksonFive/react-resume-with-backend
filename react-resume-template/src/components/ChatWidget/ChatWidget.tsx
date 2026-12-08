@@ -1,15 +1,15 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Loader2, MessageCircle, Send, X } from 'lucide-react';
-import { FC, memo, useCallback, useEffect, useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {AnimatePresence, motion} from 'framer-motion';
+import {Loader2, MessageCircle, Send, X} from 'lucide-react';
+import {FC, memo, useCallback, useEffect, useRef, useState} from 'react';
+import {useForm} from 'react-hook-form';
+import {toast} from 'sonner';
 import * as z from 'zod';
 
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import {Button} from '@/components/ui/button';
+import {Input} from '@/components/ui/input';
+import {Label} from '@/components/ui/label';
+import {Textarea} from '@/components/ui/textarea';
 
 const chatSchema = z.object({
   name: z.string().trim().min(1, 'Please enter your name.').max(80),
@@ -20,6 +20,9 @@ const chatSchema = z.object({
 });
 
 type ChatFormValues = z.infer<typeof chatSchema>;
+
+// Response contract of `src/pages/api/chat.ts`; validated instead of asserted.
+const chatResponseSchema = z.object({ok: z.boolean().optional(), error: z.string().optional()});
 
 const ChatWidget: FC = memo(() => {
   const [open, setOpen] = useState(false);
@@ -48,7 +51,8 @@ const ChatWidget: FC = memo(() => {
           headers: {'content-type': 'application/json'},
           body: JSON.stringify(values),
         });
-        const data = (await res.json().catch(() => ({}))) as {ok?: boolean; error?: string};
+        const parsed = chatResponseSchema.safeParse(await res.json().catch(() => ({})));
+        const data = parsed.success ? parsed.data : {};
         if (!res.ok || !data.ok) {
           toast.error(data.error ?? 'Failed to send message. Please try again.');
           return;

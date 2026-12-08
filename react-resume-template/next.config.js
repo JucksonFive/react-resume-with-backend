@@ -1,5 +1,3 @@
-/* eslint-env node */
-
 const path = require('path');
 
 // https://github.com/vercel/next.js/blob/master/packages/next/next-server/server/config.ts

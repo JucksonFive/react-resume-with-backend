@@ -7,18 +7,22 @@
   "author": "Jukka-Pekka Lappalainen <jukka-pekka.lappalainen@outlook.com>",
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "sanity dev",
-    "start": "sanity start",
     "build": "sanity build",
-    "deploy": "sanity deploy"
+    "deploy": "sanity deploy",
+    "dev": "sanity dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "knip": "knip",
+    "lint": "eslint --max-warnings=0 .",
+    "start": "sanity start",
+    "typecheck": "tsc --noEmit",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm knip && pnpm build"
   },
   "keywords": [
     "sanity"
   ],
   "dependencies": {
-    "@sanity/eslint-config-studio": "^6.0.0",
     "@sanity/vision": "^5.31.2",
-    "eslint": "^9.39.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^5.31.2",
@@ -26,6 +30,15 @@
   },
   "devDependencies": {
     "@sanity/cli": "^5.14.1",
+    "@sanity/eslint-config-studio": "^6.0.0",
+    "@types/node": "^25.9.12",
+    "eslint": "^9.39.5",
+    "knip": "^6.53.0",
+    "prettier": "^3.10.2",
     "typescript": "^5.9.3"
-  }
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@9.15.9"
 }

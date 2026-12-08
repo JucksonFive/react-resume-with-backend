@@ -1,0 +1,16 @@
+{
+  "name": "react-resume-with-backend",
+  "private": true,
+  "description": "Repository-level commands for the portfolio site (react-resume-template) and its Sanity Studio (backend).",
+  "scripts": {
+    "check:docs": "node scripts/check-docs.mjs",
+    "install:all": "pnpm --dir react-resume-template install --frozen-lockfile && pnpm --dir backend install --frozen-lockfile",
+    "verify:backend": "pnpm --dir backend verify",
+    "verify:frontend": "pnpm --dir react-resume-template verify",
+    "verify:full": "pnpm check:docs && pnpm verify:frontend && pnpm verify:backend"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@9.15.9"
+}

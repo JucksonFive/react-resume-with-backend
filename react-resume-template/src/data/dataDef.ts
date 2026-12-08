@@ -1,5 +1,5 @@
 import {StaticImageData} from 'next/image';
-import {ComponentType, FC, SVGProps} from 'react';
+import {ComponentType, FC, ReactNode, SVGProps} from 'react';
 
 import {IconProps} from '../components/Icon/Icon';
 
@@ -9,7 +9,7 @@ export interface HomepageMeta {
   author: string;
   keywords: string;
   ogImageUrl?: string;
-  children?: any;
+  children?: ReactNode;
 }
 //Portfolio image section
 export interface SanityImage {
@@ -24,23 +24,6 @@ export interface SanityImage {
 }
 
 /**
- * Hero section
- */
-export interface Hero {
-  imageSrc?: string | SanityImage[];
-  name: string;
-  description: React.JSX.Element;
-  actions: HeroActionItem[];
-}
-
-interface HeroActionItem {
-  href: string;
-  text: string;
-  primary?: boolean;
-  Icon?: ComponentType<SVGProps<SVGSVGElement>>;
-}
-
-/**
  * About section
  */
 export interface About {
@@ -49,34 +32,10 @@ export interface About {
   aboutItems: AboutItem[];
 }
 
-export interface AboutItem {
+interface AboutItem {
   label: string;
   text: string | number;
   Icon?: ComponentType<SVGProps<SVGSVGElement>>;
-}
-
-/**
- * Stat section
- */
-export interface Stat {
-  title: string;
-  value: number;
-  Icon?: ComponentType<SVGProps<SVGSVGElement>>;
-}
-
-/**
- * Skills section
- */
-
-export interface Skill {
-  name: string;
-  level: number;
-  max?: number;
-}
-
-export interface SkillGroup {
-  name: string;
-  skills: Skill[];
 }
 
 /**
@@ -92,21 +51,8 @@ export interface PortfolioItem {
   modalDescription?: string;
   modalImgUrl?: string | StaticImageData | SanityImage[];
   category?: 'audio' | 'fullstack' | 'game';
-  _updatedAt: any;
-}
-
-export interface Skills {
-  skillname: string;
-}
-
-/**
- * Resume section
- */
-export interface TimelineItem {
-  date: string;
-  location: string;
-  title: string;
-  content: React.JSX.Element;
+  /** ISO 8601 timestamp set by Sanity. */
+  _updatedAt: string;
 }
 
 /**
@@ -120,37 +66,6 @@ export interface TestimonialSection {
 export interface Testimonial {
   name: string;
   text: string;
-}
-
-/**
- * Contact section
- */
-export interface ContactSection {
-  headerText?: string;
-  items: ContactItem[];
-  alert?: string;
-  messageSent?: string;
-}
-
-export const ContactType = {
-  Email: 'Email',
-  Phone: 'Phone',
-  Location: 'Location',
-  Github: 'Github',
-  LinkedIn: 'LinkedIn',
-} as const;
-
-export type ContactType = (typeof ContactType)[keyof typeof ContactType];
-
-export interface ContactItem {
-  type: ContactType;
-  text: string;
-  href?: string;
-}
-
-export interface ContactValue {
-  Icon: FC<IconProps> | ((props: SVGProps<SVGSVGElement>) => React.JSX.Element);
-  srLabel: string;
 }
 
 /**

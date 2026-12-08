@@ -1,9 +1,10 @@
 import {act, renderHook, waitFor} from '@testing-library/react';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
+import type {SanityImage} from '../data/dataDef';
 import useProfileImage from './useProfileImage';
 
-const deferred = <T,>() => {
+const deferred = <T>() => {
   let resolve!: (value: T) => void;
   let reject!: (reason?: unknown) => void;
   const promise = new Promise<T>((res, rej) => {
@@ -20,7 +21,12 @@ vi.mock('../client', () => ({
   },
 }));
 
-const sanityImage = (id: string) => ({_type: 'image', asset: {_ref: id}}) as never;
+const sanityImage = (id: string): SanityImage => ({
+  _id: id,
+  _createdAt: '2024-01-01T00:00:00Z',
+  name: id,
+  imgUrl: {asset: {url: `https://cdn.sanity.io/images/${id}.webp`}},
+});
 
 describe('useProfileImage', () => {
   beforeEach(() => {

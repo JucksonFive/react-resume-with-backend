@@ -1,15 +1,13 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { FC, memo } from 'react';
+import {motion, useReducedMotion} from 'framer-motion';
+import {FC, memo} from 'react';
 
 // NOTE: The previous Hero pulled a `header` image from Sanity via `client.fetch`.
 // The new design uses a generated animated gradient background instead, so that
 // integration is deprecated here. Keep the Sanity `header` schema in the CMS
 // until we decide whether to reuse it elsewhere.
 // import {client, urlFor} from '../../../client';
-
-import { SectionId } from '../../../data/data';
-import { EASE_OUT, STAGGER } from '../../motion/tokens';
-
+import {SectionId} from '../../../data/data';
+import {EASE_OUT, STAGGER} from '../../motion/tokens';
 import AnimatedGradientBg from './AnimatedGradientBg';
 import HeroCTA from './HeroCTA';
 import HeroHeadline from './HeroHeadline';

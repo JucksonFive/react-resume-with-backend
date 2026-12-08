@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-function AudioPlayer() {
+function AudioPlayer(): React.JSX.Element {
   return (
     <>
       <Head>

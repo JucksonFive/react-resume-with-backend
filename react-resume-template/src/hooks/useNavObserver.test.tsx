@@ -43,7 +43,7 @@ const entryFor = (
   target: el,
   isIntersecting,
   intersectionRatio: ratio,
-  boundingClientRect: {y} as DOMRectReadOnly,
+  boundingClientRect: new DOMRectReadOnly(0, y, 0, 0),
 });
 
 describe('useNavObserver', () => {
@@ -57,7 +57,7 @@ describe('useNavObserver', () => {
     // Header wrapper sits at y = 100; sections above it are "aboveToc".
     const header = document.createElement('div');
     header.setAttribute('id', 'headerNav');
-    vi.spyOn(header, 'getBoundingClientRect').mockReturnValue({y: 100} as DOMRect);
+    vi.spyOn(header, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 100, 0, 0));
     document.body.appendChild(header);
   });
 

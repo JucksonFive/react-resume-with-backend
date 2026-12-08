@@ -21,8 +21,6 @@ const usePortfolioItems = (): UsePortfolioItemsResult => {
 
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
-    setError(null);
 
     client
       .fetch<PortfolioItem[]>('*[_type == "portfolioItems"] | order(_updatedAt desc)')
@@ -44,7 +42,13 @@ const usePortfolioItems = (): UsePortfolioItemsResult => {
     };
   }, [nonce]);
 
-  const refetch = useCallback(() => setNonce(n => n + 1), []);
+  // Reset in the event handler rather than the effect: the initial state already
+  // matches a fresh request, so only a refetch needs to re-enter the loading state.
+  const refetch = useCallback((): void => {
+    setIsLoading(true);
+    setError(null);
+    setNonce(n => n + 1);
+  }, []);
 
   return {data, isLoading, error, refetch};
 };

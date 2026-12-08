@@ -16,7 +16,7 @@ const interBold = fetch('https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS
 
 const TECH = ['React', 'TypeScript', 'Python', 'AWS', 'Java'];
 
-export default async function handler(req: NextRequest) {
+export default async function handler(req: NextRequest): Promise<ImageResponse> {
   const {searchParams} = new URL(req.url);
   const title = searchParams.get('title') || 'Jukka-Pekka Lappalainen';
   const role = searchParams.get('role') || 'Full Stack Developer';

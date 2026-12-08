@@ -1,18 +1,30 @@
 # React Resume with Backend
 
-This project is a modern, responsive resume and portfolio website built with Next.js for the frontend and Sanity.io for the backend. It allows for dynamic content management of the portfolio, profile, and other sections of the resume.
+Personal CV and developer portfolio of Jukka-Pekka Lappalainen, live at [jukkis.eu](https://www.jukkis.eu).
 
-## Technologies Used
+| Package | Description |
+| --- | --- |
+| [`react-resume-template/`](react-resume-template/README.md) | The website — Next.js 16 (Pages Router), React 19, TypeScript, Tailwind CSS v4, Vitest. Deployed on Vercel. |
+| [`backend/`](backend/README.md) | Sanity Studio that edits the CMS content (profile, portfolio items). |
 
-### Frontend (`react-resume-template/`)
+## Getting started
 
-*   **Framework**: [Next.js](https://nextjs.org/) - A React framework for production.
-*   **Language**: [TypeScript](https://www.typescriptlang.org/) - A typed superset of JavaScript.
-*   **Styling**: [Tailwind CSS](https://tailwindcss.com/) & [Sass](https://sass-lang.com/) - For utility-first styling and custom styles.
-*   **State Management**: React Hooks (`useState`, `useEffect`, etc.).
-*   **Data Fetching**: Sanity Client to connect to the backend.
+Requirements: Node.js 24 (see `.nvmrc`) and pnpm 9.15.9 (pinned in `packageManager`; Corepack or a newer pnpm switches to it automatically).
 
-### Backend (`backend/`)
+```bash
+pnpm install:all     # installs both packages from their lockfiles
+pnpm verify:full     # docs check + full verification of both packages
+```
 
-*   **CMS**: [Sanity.io](https://www.sanity.io/) - A platform for structured content that powers the data for this application.
-*   **Schema**: Custom schemas for portfolio items, profile information, and header content.
+| Command | What it does |
+| --- | --- |
+| `pnpm verify:full` | `check:docs`, then `verify:frontend`, then `verify:backend` — the gate CI runs. |
+| `pnpm verify:frontend` | Format check, lint, type check, Knip, tests with coverage and production build of the website. |
+| `pnpm verify:backend` | Format check, lint, type check, Knip and build of the Sanity Studio. |
+| `pnpm check:docs` | Fails when documentation references files or scripts that do not exist. |
+
+Day-to-day commands (`pnpm dev`, `pnpm test`, `pnpm format`, …) run inside each package; see the package READMEs.
+
+## Contributing
+
+Contributors and AI coding agents start with [`AGENTS.md`](AGENTS.md) (workflow, verification, boundaries) and [`CONVENTIONS.md`](CONVENTIONS.md) (coding conventions). CI is defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).

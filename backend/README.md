@@ -1,9 +1,27 @@
-# Sanity Clean Content Studio
+# Sanity Studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open source real-time content editing environment connected to the Sanity backend.
+Content Studio for the portfolio website. It defines the `profile`, `portfolioItems` and `header` document types in `schemas/`, which the website reads through the queries in `react-resume-template/src/hooks/`.
 
-Now you can do the following things:
+Rules for changing schemas: [SanityStudio instructions](../.github/instructions/SanityStudio.instructions.md). Repository workflow: [`AGENTS.md`](../AGENTS.md).
 
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- [Join the community Slack](https://slack.sanity.io/?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+## Setup
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev          # Studio on http://localhost:3333
+```
+
+`.env` holds the public project ID and dataset name (`SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET`).
+
+## Scripts
+
+| Script                              | Purpose                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------ |
+| `pnpm dev` / `pnpm start`           | Run the Studio locally / serve a built Studio.                                       |
+| `pnpm build`                        | Build the Studio into `dist/`.                                                       |
+| `pnpm deploy`                       | Publish the Studio to Sanity — only on explicit request.                             |
+| `pnpm lint`                         | ESLint with `@sanity/eslint-config-studio`; fails on any warning.                    |
+| `pnpm format` / `pnpm format:check` | Prettier write / check (Prettier defaults).                                          |
+| `pnpm typecheck`                    | `tsc --noEmit`.                                                                      |
+| `pnpm knip`                         | Unused files, exports and dependencies.                                              |
+| `pnpm verify`                       | All checks and the build; run it via `pnpm verify:backend` from the repository root. |

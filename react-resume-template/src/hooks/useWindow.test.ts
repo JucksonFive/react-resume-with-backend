@@ -1,4 +1,6 @@
 import {act, renderHook} from '@testing-library/react';
+import {createElement, type ReactElement} from 'react';
+import {renderToString} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 
 import useWindow from './useWindow';
@@ -25,5 +27,16 @@ describe('useWindow', () => {
 
     act(() => resizeTo(1920, 1080));
     expect(result.current).toEqual({width: 1920, height: 1080});
+  });
+
+  it('reports 0 x 0 during server rendering', () => {
+    act(() => resizeTo(1024, 768));
+    const SizeProbe = (): ReactElement => {
+      const {width, height} = useWindow();
+
+      return createElement('output', null, `${width}x${height}`);
+    };
+
+    expect(renderToString(createElement(SizeProbe))).toContain('0x0');
   });
 });

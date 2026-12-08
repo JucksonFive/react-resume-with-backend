@@ -110,7 +110,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
     if (!tgRes.ok) {
       const detail = await tgRes.text().catch(() => '');
-      // eslint-disable-next-line no-console
       console.error('Telegram sendMessage failed', tgRes.status, detail);
       res.status(502).json({ok: false, error: 'Failed to deliver message.'});
       return;
@@ -118,7 +117,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
     res.status(200).json({ok: true});
   } catch (err) {
-    // eslint-disable-next-line no-console
     console.error('Telegram request error', err);
     res.status(502).json({ok: false, error: 'Failed to deliver message.'});
   }

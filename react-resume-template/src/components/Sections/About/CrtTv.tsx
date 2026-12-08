@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { FC, ReactNode } from 'react';
+import {motion, useReducedMotion} from 'framer-motion';
+import {FC, ReactNode} from 'react';
 
 type CrtTvProps = {
   children: ReactNode;
@@ -17,11 +17,7 @@ type CrtTvProps = {
  * inside a curved, phosphor-glowing CRT screen. All chrome (bezel, labels,
  * screws, scanlines, vignette, flicker) is aria-hidden.
  */
-export const CrtTv: FC<CrtTvProps> = ({
-  children,
-  className,
-  sticker,
-}) => {
+export const CrtTv: FC<CrtTvProps> = ({children, className, sticker}) => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -268,5 +264,3 @@ const Screw: FC<{className?: string}> = ({className}) => (
     />
   </div>
 );
-
-export default CrtTv;

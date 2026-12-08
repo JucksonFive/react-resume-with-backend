@@ -1,13 +1,13 @@
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import {Bars3Icon, XMarkIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import {AnimatePresence, motion, useReducedMotion, useScroll, useSpring} from 'framer-motion';
 import Link from 'next/link';
-import { FC, memo, useCallback, useEffect, useMemo, useState } from 'react';
+import {FC, memo, useCallback, useEffect, useMemo, useState} from 'react';
 
-import { SectionId } from '../../data/data';
-import { useNavObserver } from '../../hooks/useNavObserver';
+import {SectionId} from '../../data/data';
+import {useNavObserver} from '../../hooks/useNavObserver';
 import ReactPortal from '../Modal/ReactPortal';
-import { EASE_OUT } from '../motion/tokens';
+import {EASE_OUT} from '../motion/tokens';
 
 export const headerID = 'headerNav';
 
@@ -106,6 +106,8 @@ const DesktopNav: FC<NavProps & {scrolled: boolean}> = memo(({navSections, curre
   );
 });
 
+DesktopNav.displayName = 'DesktopNav';
+
 const MobileNav: FC<NavProps> = memo(({navSections, currentSection}) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleOpen = useCallback(() => setIsOpen(o => !o), []);
@@ -155,6 +157,8 @@ const MobileNav: FC<NavProps> = memo(({navSections, currentSection}) => {
   );
 });
 
+MobileNav.displayName = 'MobileNav';
+
 interface NavItemProps {
   entry: NavEntry;
   current: boolean;
@@ -199,6 +203,8 @@ const NavItem: FC<NavItemProps> = memo(({entry, current, scrolled = true, onClic
     </Link>
   );
 });
+
+NavItem.displayName = 'NavItem';
 
 Header.displayName = 'Header';
 

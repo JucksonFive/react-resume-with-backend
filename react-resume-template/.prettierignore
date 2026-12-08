@@ -1,3 +1,5 @@
-next/.next/
-node_modules/
-dist/
+# Prettier also skips everything in .gitignore (.next, coverage, next-env.d.ts).
+pnpm-lock.yaml
+# Written by next-sitemap during `pnpm build`.
+public/robots.txt
+public/sitemap*.xml

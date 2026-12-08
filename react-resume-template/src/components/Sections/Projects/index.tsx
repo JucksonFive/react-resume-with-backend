@@ -5,7 +5,6 @@ import {PortfolioItem} from '../../../data/dataDef';
 import usePortfolioItems from '../../../hooks/usePortfolioItems';
 import Reveal from '../../motion/Reveal';
 import {StaggerGroup, StaggerItem} from '../../motion/Stagger';
-
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 
@@ -50,7 +49,10 @@ const Projects: FC = memo(() => {
         </Reveal>
 
         <div className="sticky top-16 z-20 mt-10 -mx-4 bg-background/80 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:sticky lg:mx-0 lg:rounded-full lg:border lg:border-border lg:px-4">
-          <div aria-label="Filter projects by category" className="flex w-full flex-wrap justify-start gap-1" role="group">
+          <div
+            aria-label="Filter projects by category"
+            className="flex w-full flex-wrap justify-start gap-1"
+            role="group">
             {CATEGORIES.map(c => {
               const isActive = filter === c.value;
               return (

@@ -11,40 +11,36 @@ product site: restrained, cohesive, hardware-accelerated, accessible.
 
 ## 1. Where to look
 
-| File | What it owns |
-|---|---|
-| [src/components/motion/tokens.ts](src/components/motion/tokens.ts) | Easings, durations, distances, stagger timings, reusable variants |
-| [src/components/motion/Reveal.tsx](src/components/motion/Reveal.tsx) | Single-element scroll reveal (fade + translate / scale) |
-| [src/components/motion/Stagger.tsx](src/components/motion/Stagger.tsx) | `<StaggerGroup>` parent + `<StaggerItem>` children |
-| [src/components/motion/Parallax.tsx](src/components/motion/Parallax.tsx) | Scroll-linked Y / scale parallax wrapper |
-| [src/components/motion/HoverLift.tsx](src/components/motion/HoverLift.tsx) | Spring-based card hover (lift + soft scale) |
-| [src/components/motion/MagneticButton.tsx](src/components/motion/MagneticButton.tsx) | Pointer-tracking CTA button (existing, kept) |
-| [src/components/motion/MotionFadeIn.tsx](src/components/motion/MotionFadeIn.tsx) | Legacy fade-up — kept for back-compat, now routed through tokens |
-| [src/components/motion/index.ts](src/components/motion/index.ts) | Barrel export |
-| [src/globals.css](src/globals.css) | CSS-only fallback keyframes + global reduced-motion kill-switch |
+| File                                                                                 | What it owns                                                      |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| [src/components/motion/tokens.ts](src/components/motion/tokens.ts)                   | Easings, durations, distances, stagger timings, reusable variants |
+| [src/components/motion/Reveal.tsx](src/components/motion/Reveal.tsx)                 | Single-element scroll reveal (fade + translate / scale)           |
+| [src/components/motion/Stagger.tsx](src/components/motion/Stagger.tsx)               | `<StaggerGroup>` parent + `<StaggerItem>` children                |
+| [src/components/motion/HoverLift.tsx](src/components/motion/HoverLift.tsx)           | Spring-based card hover (lift + soft scale)                       |
+| [src/components/motion/MagneticButton.tsx](src/components/motion/MagneticButton.tsx) | Pointer-tracking CTA button (existing, kept)                      |
+| [src/globals.css](src/globals.css)                                                   | CSS-only fallback keyframes + global reduced-motion kill-switch   |
 
 ---
 
 ## 2. Animation choices (why each effect exists)
 
-| Effect | Where | Why |
-|---|---|---|
-| **Layered hero entrance** (stagger fade-up of headline → CTAs) | `Hero/index.tsx` | Above-the-fold first impression; sequencing creates focus and rhythm. |
-| **Scroll-linked parallax on hero photo + mist** | `Hero/AnimatedGradientBg.tsx` | Adds depth without distraction; bound to the hero's own scroll progress (not page scroll) so it fades cleanly when the hero leaves view. |
-| **Soft scale-in on portrait** | `About.tsx` | A scale entrance feels more "intentional" than a slide for a focal image. |
-| **Stagger fade-up on tile grid** | `Expertise/index.tsx`, `Projects/index.tsx`, About items, Contact items, Contact form | Repeated elements feel coordinated rather than chaotic — the eye reads them in order. |
-| **Card HoverLift (spring)** | `Projects/ProjectCard.tsx` | Replaces ad-hoc `hover:-translate-y-1` with a spring transition for "weight" — the card feels physical. Tap-back gives tactile feedback. |
-| **Image zoom on hover** | `ProjectCard` (CSS transition) | Pure CSS — cheap, smooth, no JS overhead per card. |
-| **Magnetic CTA buttons** | Hero CTAs (existing) | Subtle pointer-tracking on primary action. Already in place. |
-| **Re-stagger on tab change** | `Projects/index.tsx` (`key={filter}`) | Forces remount of the StaggerGroup when category changes → cards re-enter staggered, reinforcing the filter action. |
-| **Sliding nav underline** (`layoutId`) | `Header.tsx` | Active section indicator slides between items instead of fading — characteristic of premium sites. |
-| **Scroll-progress accent line** | `Header.tsx` | Thin gradient bar at header's bottom edge, scaled by spring-smoothed `scrollYProgress`. Calm, ambient, informative. |
-| **Header slide-down + fade on mount** | `Header.tsx` | The nav settles in after content has loaded, not before. |
-| **Mobile menu spring slide-in** | `Header.tsx` | Springs (rather than linear) read as "physical" panels on touch devices. |
-| **Animated dot indicator** | `Testimonials.tsx` | Active dot widens and glows; inactive dots scale on hover — far more affordant than a flat color swap. |
-| **Testimonial card scale + fade** | `Testimonials.tsx` | Soft scale (0.98 → 1.0) alongside opacity makes transitions feel like layered cards rather than crossfade. |
-| **Magnetic back-to-top button** | `Footer.tsx` | Mirrors hero CTA personality at the bottom — bookends the experience. |
-| **Form field stagger + focus glow** | `Contact/ContactForm.tsx` | Field-by-field reveal on entry; subtle violet glow on focus reinforces brand. |
+| Effect                                                         | Where                                                    | Why                                                                                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Layered hero entrance** (stagger fade-up of headline → CTAs) | `Hero/index.tsx`                                         | Above-the-fold first impression; sequencing creates focus and rhythm.                                                                    |
+| **Scroll-linked parallax on hero photo + mist**                | `Hero/AnimatedGradientBg.tsx`                            | Adds depth without distraction; bound to the hero's own scroll progress (not page scroll) so it fades cleanly when the hero leaves view. |
+| **Soft scale-in on portrait**                                  | `About.tsx`                                              | A scale entrance feels more "intentional" than a slide for a focal image.                                                                |
+| **Stagger fade-up on tile grid**                               | `Expertise/index.tsx`, `Projects/index.tsx`, About items | Repeated elements feel coordinated rather than chaotic — the eye reads them in order.                                                    |
+| **Card HoverLift (spring)**                                    | `Projects/ProjectCard.tsx`                               | Replaces ad-hoc `hover:-translate-y-1` with a spring transition for "weight" — the card feels physical. Tap-back gives tactile feedback. |
+| **Image zoom on hover**                                        | `ProjectCard` (CSS transition)                           | Pure CSS — cheap, smooth, no JS overhead per card.                                                                                       |
+| **Magnetic CTA buttons**                                       | Hero CTAs (existing)                                     | Subtle pointer-tracking on primary action. Already in place.                                                                             |
+| **Re-stagger on tab change**                                   | `Projects/index.tsx` (`key={filter}`)                    | Forces remount of the StaggerGroup when category changes → cards re-enter staggered, reinforcing the filter action.                      |
+| **Sliding nav underline** (`layoutId`)                         | `Header.tsx`                                             | Active section indicator slides between items instead of fading — characteristic of premium sites.                                       |
+| **Scroll-progress accent line**                                | `Header.tsx`                                             | Thin gradient bar at header's bottom edge, scaled by spring-smoothed `scrollYProgress`. Calm, ambient, informative.                      |
+| **Header slide-down + fade on mount**                          | `Header.tsx`                                             | The nav settles in after content has loaded, not before.                                                                                 |
+| **Mobile menu spring slide-in**                                | `Header.tsx`                                             | Springs (rather than linear) read as "physical" panels on touch devices.                                                                 |
+| **Animated dot indicator**                                     | `Testimonials.tsx`                                       | Active dot widens and glows; inactive dots scale on hover — far more affordant than a flat color swap.                                   |
+| **Testimonial card scale + fade**                              | `Testimonials.tsx`                                       | Soft scale (0.98 → 1.0) alongside opacity makes transitions feel like layered cards rather than crossfade.                               |
+| **Magnetic back-to-top button**                                | `Footer.tsx`                                             | Mirrors hero CTA personality at the bottom — bookends the experience.                                                                    |
 
 ---
 
@@ -53,28 +49,32 @@ product site: restrained, cohesive, hardware-accelerated, accessible.
 Edit [tokens.ts](src/components/motion/tokens.ts) to retune the entire site:
 
 ```ts
-EASE_OUT      = [0.22, 1, 0.36, 1]   // primary easing (snappy in, soft out)
-EASE_IN_OUT   = [0.65, 0, 0.35, 1]   // ambient/looping motion
-DURATION      = { fast: 0.18, base: 0.45, slow: 0.7 }
-DISTANCE      = { sm: 8, md: 16, lg: 32 }   // translate offsets in px
-STAGGER       = { tight: 0.04, base: 0.08, loose: 0.12 }   // seconds between siblings
-VIEWPORT_DEFAULT = { once: true, margin: '-80px 0px -80px 0px', amount: 'some' }
+EASE_OUT = [0.22, 1, 0.36, 1]; // primary easing (snappy in, soft out)
+EASE_IN_OUT = [0.65, 0, 0.35, 1]; // ambient/looping motion
+DURATION = {fast: 0.18, base: 0.45, slow: 0.7};
+DISTANCE = {sm: 8, md: 16, lg: 32}; // translate offsets in px
+STAGGER = {tight: 0.04, base: 0.08, loose: 0.12}; // seconds between siblings
+VIEWPORT_DEFAULT = {once: true, margin: '-80px 0px -80px 0px', amount: 'some'};
 ```
 
 **Want everything snappier?** Drop `DURATION.base` to `0.32`.
 **Want reveals sooner?** Change `VIEWPORT_DEFAULT.margin` to `'-40px'` (smaller = trigger later, larger = trigger earlier).
 **Want everything to re-animate on every scroll back?** Change `once: true` → `false`.
 **Want a different feel?** Swap `EASE_OUT`. Common alternatives:
-  - `[0.16, 1, 0.3, 1]` — softer
-  - `[0.4, 0, 0.2, 1]` — Material standard
-  - `[0.34, 1.56, 0.64, 1]` — playful overshoot
+
+- `[0.16, 1, 0.3, 1]` — softer
+- `[0.4, 0, 0.2, 1]` — Material standard
+- `[0.34, 1.56, 0.64, 1]` — playful overshoot
 
 ---
 
 ## 4. How to add motion to new components
 
 ```tsx
-import {Reveal, StaggerGroup, StaggerItem, HoverLift, Parallax} from '@/components/motion';
+// Import each component from its own module (there is no barrel file).
+import HoverLift from '@/components/motion/HoverLift';
+import Reveal from '@/components/motion/Reveal';
+import {StaggerGroup, StaggerItem} from '@/components/motion/Stagger';
 
 // Single element scroll reveal:
 <Reveal direction="up" delay={0.1}>
@@ -95,10 +95,6 @@ import {Reveal, StaggerGroup, StaggerItem, HoverLift, Parallax} from '@/componen
   <Card>…</Card>
 </HoverLift>
 
-// Scroll-linked parallax:
-<Parallax offset={40} withScale>
-  <Image src="/hero.jpg" alt="" />
-</Parallax>
 ```
 
 ### Rules
@@ -115,7 +111,7 @@ import {Reveal, StaggerGroup, StaggerItem, HoverLift, Parallax} from '@/componen
 - **GPU-only properties.** Every animated property is `transform` (translate/scale/rotate) or `opacity`. Browsers composite these on the GPU without a layout/paint pass.
 - **`will-change` is used sparingly.** Only added where transitions are guaranteed (e.g. testimonial cards). Overusing `will-change` actually hurts performance.
 - **`viewport.once: true`** by default — animations fire once, then are inert. No scroll listeners running per element.
-- **`useScroll` is element-scoped** in `<Parallax>` and `AnimatedGradientBg` — a single `IntersectionObserver` per element rather than a global scroll listener.
+- **`useScroll` is element-scoped** in `AnimatedGradientBg` — a single `IntersectionObserver` per element rather than a global scroll listener.
 - **Springs are configured for short settle times** (`damping: 22–32`) to avoid the lingering "wobble" that feels unprofessional.
 - **No layout shift.** Reveals always animate to the element's natural position. The element occupies its space immediately; only opacity/transform change.
 
@@ -162,16 +158,21 @@ The whole `[data-anim]` block is wrapped in `@media (prefers-reduced-motion: no-
 ## 8. Customization recipes
 
 **Make hero feel more dramatic:**
+
 - `Hero/index.tsx`: increase `staggerChildren` from `STAGGER.loose` (0.12) to `0.2`, and child duration from `0.7` to `0.9`.
 
 **Make project cards more aggressive on hover:**
+
 - `ProjectCard.tsx`: `<HoverLift lift={-8} scale={1.02}>`.
 
 **Calmer parallax on hero:**
+
 - `AnimatedGradientBg.tsx`: change `photoY` range `'12%'` → `'5%'`, `photoScale` `1.08` → `1.03`.
 
 **Disable parallax entirely:**
+
 - Replace the `<motion.div style={{y: photoY, scale: photoScale}}>` wrapper with a plain `<div>`.
 
 **More delicate testimonial transitions:**
+
 - `Testimonials.tsx` `TestimonialCard`: change `scale-[0.98]` → `scale-[0.995]` and `duration-700` → `duration-500`.

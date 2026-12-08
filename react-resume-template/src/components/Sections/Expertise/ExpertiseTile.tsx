@@ -10,8 +10,7 @@ interface ExpertiseTileBaseProps {
 }
 
 type ExpertiseTileProps =
-  | (ExpertiseTileBaseProps & {as?: 'section'; href?: never})
-  | (ExpertiseTileBaseProps & {as: 'a'; href: string});
+  (ExpertiseTileBaseProps & {as?: 'section'; href?: never}) | (ExpertiseTileBaseProps & {as: 'a'; href: string});
 
 const BASE_CLASSES =
   'group relative flex w-full flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(79,70,229,0.35)] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2';

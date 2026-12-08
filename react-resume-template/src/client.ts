@@ -12,10 +12,4 @@ export const client = createClient({
 });
 const builder = createImageUrlBuilder(client);
 
-export const urlFor = (source: SanityImageSource) => builder.image(source);
-
-export const buildModalImage = (source: SanityImageSource) =>
-  urlFor(source).width(900).height(600).fit('crop').auto('format').quality(70);
-
-export const buildBlurPlaceholder = (source: SanityImageSource) =>
-  urlFor(source).width(24).height(16).fit('crop').quality(20);
+export const urlFor = (source: SanityImageSource): ReturnType<typeof builder.image> => builder.image(source);
