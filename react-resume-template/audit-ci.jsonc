@@ -20,6 +20,7 @@
     "GHSA-492v-c6pp-mqqv", // next: Middleware/Proxy bypass via dynamic route parameter injection
     "GHSA-267c-6grr-h53f", // next: Middleware/Proxy bypass via segment-prefetch routes
     "GHSA-36qx-fr4f-26g5", // next: Middleware/Proxy bypass in Pages Router using i18n
-    "GHSA-c2c7-rcm5-vvqj"  // picomatch: ReDoS via extglob quantifiers
+    "GHSA-c2c7-rcm5-vvqj", // picomatch: ReDoS via extglob quantifiers
+    "GHSA-xvcm-6775-5m9r"  // immutable: prototype pollution via sass transitive dep (sass > immutable@5.1.6)
   ]
 }
