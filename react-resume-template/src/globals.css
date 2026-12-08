@@ -70,20 +70,44 @@
  */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes anim-fade-up {
-    from { opacity: 0; transform: translate3d(0, 16px, 0); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    from {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
   }
   @keyframes anim-fade-down {
-    from { opacity: 0; transform: translate3d(0, -8px, 0); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    from {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
   }
   @keyframes anim-scale-in {
-    from { opacity: 0; transform: scale(0.96); }
-    to   { opacity: 1; transform: scale(1); }
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
-  [data-anim="fade-up"]   { animation: anim-fade-up   .45s cubic-bezier(0.22,1,0.36,1) both; }
-  [data-anim="fade-down"] { animation: anim-fade-down .45s cubic-bezier(0.22,1,0.36,1) both; }
-  [data-anim="scale-in"]  { animation: anim-scale-in  .45s cubic-bezier(0.22,1,0.36,1) both; }
+  [data-anim='fade-up'] {
+    animation: anim-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-anim='fade-down'] {
+    animation: anim-fade-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-anim='scale-in'] {
+    animation: anim-scale-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 /* Hard kill for users who request reduced motion: cancel ALL animation/transition. */

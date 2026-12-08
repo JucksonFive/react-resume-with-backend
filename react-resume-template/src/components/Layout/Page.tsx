@@ -1,8 +1,8 @@
-import { NextPage } from 'next';
+import {NextPage} from 'next';
 import Head from 'next/head';
-import { memo } from 'react';
+import {memo} from 'react';
 
-import { HomepageMeta } from '../../data/dataDef';
+import {HomepageMeta} from '../../data/dataDef';
 
 const SITE_URL = 'https://www.jukkis.eu';
 

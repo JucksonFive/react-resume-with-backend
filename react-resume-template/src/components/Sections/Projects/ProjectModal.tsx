@@ -3,9 +3,9 @@ import {FC} from 'react';
 
 import {Badge} from '@/components/ui/badge';
 
-import Modal from '../../Modal/Modal';
 import {urlFor} from '../../../client';
 import {PortfolioItem} from '../../../data/dataDef';
+import Modal from '../../Modal/Modal';
 
 interface ProjectModalProps {
   item: PortfolioItem | null;

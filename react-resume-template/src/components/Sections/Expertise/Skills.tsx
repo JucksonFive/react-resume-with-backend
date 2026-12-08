@@ -61,9 +61,24 @@ const PROFESSIONAL_STACK: readonly TechCategory[] = [
     title: 'Cloud & DevOps',
     technologies: [
       {name: 'AWS', Icon: FaAws, color: 'text-[#FF9900]', href: 'https://docs.aws.amazon.com/'},
-      {name: 'GitHub Actions', Icon: SiGithubactions, color: 'text-[#2088FF]', href: 'https://docs.github.com/en/actions'},
-      {name: 'CI/CD', Icon: VscGitPullRequest, color: 'text-primary', href: 'https://docs.github.com/en/actions/use-cases-and-examples/creating-an-example-workflow'},
-      {name: 'OIDC / IAM', Icon: TbShieldLock, color: 'text-[#FF9900]', href: 'https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect'},
+      {
+        name: 'GitHub Actions',
+        Icon: SiGithubactions,
+        color: 'text-[#2088FF]',
+        href: 'https://docs.github.com/en/actions',
+      },
+      {
+        name: 'CI/CD',
+        Icon: VscGitPullRequest,
+        color: 'text-primary',
+        href: 'https://docs.github.com/en/actions/use-cases-and-examples/creating-an-example-workflow',
+      },
+      {
+        name: 'OIDC / IAM',
+        Icon: TbShieldLock,
+        color: 'text-[#FF9900]',
+        href: 'https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect',
+      },
     ],
   },
   {
@@ -78,9 +93,19 @@ const PROFESSIONAL_STACK: readonly TechCategory[] = [
     title: 'AI & Automation',
     technologies: [
       {name: 'LLM APIs', Icon: BsOpenai, color: 'text-[#10A37F]', href: 'https://platform.openai.com/docs/'},
-      {name: 'LangChain', Icon: SiLangchain, color: 'text-[#1C3C3C]', href: 'https://python.langchain.com/docs/introduction/'},
+      {
+        name: 'LangChain',
+        Icon: SiLangchain,
+        color: 'text-[#1C3C3C]',
+        href: 'https://python.langchain.com/docs/introduction/',
+      },
       {name: 'GitHub Copilot', Icon: GoCopilot, color: 'text-foreground', href: 'https://docs.github.com/en/copilot'},
-      {name: 'Claude Code', Icon: BsAnthropic, color: 'text-[#D97757]', href: 'https://docs.anthropic.com/en/docs/claude-code/overview'},
+      {
+        name: 'Claude Code',
+        Icon: BsAnthropic,
+        color: 'text-[#D97757]',
+        href: 'https://docs.anthropic.com/en/docs/claude-code/overview',
+      },
       {name: 'OpenClaw', Icon: TbRobot, color: 'text-foreground', href: 'https://openclaw.ai/'},
     ],
   },
@@ -89,9 +114,19 @@ const PROFESSIONAL_STACK: readonly TechCategory[] = [
 const CREATIVE_STACK: TechCategory = {
   title: 'Creative & Game Projects',
   technologies: [
-    {name: 'Unreal Engine', Icon: SiUnrealengine, color: 'text-foreground', href: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/'},
+    {
+      name: 'Unreal Engine',
+      Icon: SiUnrealengine,
+      color: 'text-foreground',
+      href: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/',
+    },
     {name: 'Unity', Icon: SiUnity, color: 'text-foreground', href: 'https://docs.unity.com/'},
-    {name: 'Adobe Premiere', Icon: FaFilm, color: 'text-[#9999FF]', href: 'https://helpx.adobe.com/premiere-pro/user-guide.html'},
+    {
+      name: 'Adobe Premiere',
+      Icon: FaFilm,
+      color: 'text-[#9999FF]',
+      href: 'https://helpx.adobe.com/premiere-pro/user-guide.html',
+    },
   ],
 };
 
@@ -113,7 +148,9 @@ const TechList: FC<{category: TechCategory}> = ({category}) => (
           rel="noopener noreferrer"
           target="_blank">
           <Icon aria-hidden className={cn('size-9 shrink-0 sm:size-10', color, ITEM_HOVER)} />
-          <span className={cn('text-xs font-semibold text-balance text-foreground/80 sm:text-sm', ITEM_HOVER)}>{name}</span>
+          <span className={cn('text-xs font-semibold text-balance text-foreground/80 sm:text-sm', ITEM_HOVER)}>
+            {name}
+          </span>
         </a>
       </li>
     ))}

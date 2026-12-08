@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Knip has no next-sitemap plugin; the `next-sitemap` CLI in the `build`
+  // script loads this file by its conventional name.
+  "entry": ["next-sitemap.config.js"],
+  // Next's SWC compiler turns `<style jsx>` (src/components/Sections/About/TypingTerminal.tsx)
+  // into an import of `styled-jsx/style.js` that only exists in compiled output,
+  // so Knip cannot see it. Without the dependency Turbopack cannot resolve it.
+  "ignoreDependencies": ["styled-jsx"],
+}

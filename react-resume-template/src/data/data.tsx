@@ -1,11 +1,10 @@
 import {AcademicCapIcon, BuildingOfficeIcon, CalendarIcon, MapIcon} from '@heroicons/react/24/outline';
+
 import GithubIcon from '../components/Icon/GithubIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
 import getAge from '../functions/calculateMyAge';
-
 import testimonialImage from '../images/testimonial.webp';
-
-import {About, ContactSection, ContactType, Hero, HomepageMeta, Social, TestimonialSection} from './dataDef';
+import {About, HomepageMeta, Social, TestimonialSection} from './dataDef';
 
 /**
  * Page meta data
@@ -26,7 +25,6 @@ export const homePageMeta: HomepageMeta = {
 export const SectionId = {
   Hero: 'hero',
   About: 'about',
-  Contact: 'contact',
   Expertise: 'expertise',
   Projects: 'projects',
   Stats: 'stats',
@@ -34,28 +32,6 @@ export const SectionId = {
 } as const;
 
 export type SectionId = (typeof SectionId)[keyof typeof SectionId];
-
-/**
- * Hero section
- */
-export const heroData: Hero = {
-  name: "I'm Jukka - Pekka Lappalainen.",
-  description: (
-    <>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        A Finland based <strong className="text-stone-100">Full Stack Developer </strong>creating all kinds of projects
-        that come to mind.
-      </p>
-    </>
-  ),
-  actions: [
-    {
-      href: `#${SectionId.About}`,
-      text: 'About',
-      primary: false,
-    },
-  ],
-};
 
 /**
  * About section
@@ -96,33 +72,6 @@ export const testimonial: TestimonialSection = {
     {
       name: 'Homer Simpson, in response to the message, “Press any key”',
       text: 'Where is the ‘any’ key?',
-    },
-  ],
-};
-
-/**
- * Contact section
- */
-
-export const contact: ContactSection = {
-  headerText: 'Get in touch.',
-  alert: 'Error occured, please try again later',
-  messageSent: 'Thank you for your message. I will get back to you!',
-  items: [
-    {
-      type: ContactType.Email,
-      text: 'jukka-pekka.lappalainen@outlook.com',
-      href: 'mailto:jukka-pekka.lappalainen@outlook.com',
-    },
-    {
-      type: ContactType.Location,
-      text: 'Perttula, Nurmijärvi',
-      href: 'https://maps.app.goo.gl/xKm26hLL2FBkiTX67',
-    },
-    {
-      type: ContactType.Github,
-      text: 'JucksonFive',
-      href: 'https://github.com/JucksonFive',
     },
   ],
 };

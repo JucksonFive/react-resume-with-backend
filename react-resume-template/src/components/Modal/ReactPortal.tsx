@@ -24,6 +24,7 @@ const ReactPortal: React.FC<Props> = ({wrapperId, children}) => {
       systemCreated = true;
       element = createWrapperAndAppendToBody(wrapperId);
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the portal target can only be looked up or created after mount (no `document` during SSR)
     setWrapperElement(element);
 
     return () => {

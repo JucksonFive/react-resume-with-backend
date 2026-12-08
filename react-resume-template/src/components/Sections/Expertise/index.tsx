@@ -1,8 +1,7 @@
-import { FC, memo } from 'react';
+import {FC, memo} from 'react';
 
 import Reveal from '../../motion/Reveal';
-import { StaggerGroup, StaggerItem } from '../../motion/Stagger';
-
+import {StaggerGroup, StaggerItem} from '../../motion/Stagger';
 import Skills from './Skills';
 import ImpactMetricsTile from './tiles/ImpactMetricsTile';
 import NowBuildingTile from './tiles/NowBuildingTile';

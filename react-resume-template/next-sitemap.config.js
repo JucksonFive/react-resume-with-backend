@@ -1,4 +1,3 @@
-/* eslint-env node */
 module.exports = {
   siteUrl: 'https://www.jukkis.eu/',
   exclude: ['/404*', '/500*'],

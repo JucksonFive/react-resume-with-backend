@@ -73,5 +73,3 @@ export const ProfileSticker: FC<ProfileStickerProps> = ({
 };
 
 ProfileSticker.displayName = 'ProfileSticker';
-
-export default ProfileSticker;

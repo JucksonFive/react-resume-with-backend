@@ -5,7 +5,7 @@ import {buildFade, buildScale, DISTANCE, EASE_OUT, VIEWPORT_DEFAULT} from './tok
 
 type Direction = 'up' | 'down' | 'left' | 'right' | 'scale' | 'none';
 
-export interface RevealProps {
+interface RevealProps {
   children: ReactNode;
   /** Animation direction. `scale` = soft zoom-in. `none` = opacity only. */
   direction?: Direction;

@@ -1,9 +1,11 @@
-import {useEffect} from 'react';
+import {useEffect, useEffectEvent} from 'react';
 
 import {headerID} from '../components/Sections/Header';
 import {SectionId} from '../data/data';
 
-export const useNavObserver = (selectors: string, handler: (section: SectionId | null) => void) => {
+export const useNavObserver = (selectors: string, handler: (section: SectionId | null) => void): void => {
+  const onSectionChange = useEffectEvent(handler);
+
   useEffect(() => {
     // Get all sections
     const headings = document.querySelectorAll(selectors);
@@ -28,7 +30,7 @@ export const useNavObserver = (selectors: string, handler: (section: SectionId |
             };
             if (decision.isIntersecting) {
               // Header at 30% from the top, update to current header
-              handler(decision.id as SectionId);
+              onSectionChange(decision.id as SectionId);
             } else if (
               !decision.isIntersecting &&
               decision.currentRatio < 1 &&
@@ -36,7 +38,7 @@ export const useNavObserver = (selectors: string, handler: (section: SectionId |
               decision.belowToc
             ) {
               const currentVisible = headingsArray[decision.currentIndex - 1]?.getAttribute('id');
-              handler(currentVisible as SectionId);
+              onSectionChange(currentVisible as SectionId);
             }
           }
         });
@@ -55,5 +57,5 @@ export const useNavObserver = (selectors: string, handler: (section: SectionId |
     return () => {
       observer.disconnect();
     };
-  }, []); // Dependency here is the post content.
+  }, [selectors]);
 };

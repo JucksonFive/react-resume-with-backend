@@ -8,7 +8,8 @@ export default defineType({
     defineField({
       name: "category",
       title: "Category",
-      description: "Determines which tab this item appears under on the Projects section.",
+      description:
+        "Determines which tab this item appears under on the Projects section.",
       type: "string",
       options: {
         list: [

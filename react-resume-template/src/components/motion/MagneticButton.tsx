@@ -53,13 +53,7 @@ const MagneticButton: FC<MagneticButtonProps> = ({
     : {transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`, transition: 'transform 160ms ease-out'};
 
   return (
-    <span
-      className="inline-block"
-      onMouseLeave={handleLeave}
-      onMouseMove={handleMove}
-      // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- mouse tracking is progressive enhancement; child Button remains keyboard accessible
-      ref={ref}
-      style={style}>
+    <span className="inline-block" onMouseLeave={handleLeave} onMouseMove={handleMove} ref={ref} style={style}>
       {href ? (
         <Button asChild className={className} size={size} variant={variant}>
           <a aria-label={ariaLabel} href={href}>

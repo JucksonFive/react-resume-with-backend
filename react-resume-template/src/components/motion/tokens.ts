@@ -1,4 +1,4 @@
-import type {Easing, TargetAndTransition, Variants, Transition} from 'framer-motion';
+import type {Easing, Transition, Variants} from 'framer-motion';
 
 /**
  * Central motion design tokens.
@@ -16,11 +16,9 @@ import type {Easing, TargetAndTransition, Variants, Transition} from 'framer-mot
 // ─── Easings ────────────────────────────────────────────────────────────────
 // `easeOutExpo`-flavoured cubic-bezier — snappy in, soft out. Used everywhere.
 export const EASE_OUT: Easing = [0.22, 1, 0.36, 1];
-// Symmetrical ease for ambient/looping motion (gradient drift, parallax).
-export const EASE_IN_OUT: Easing = [0.65, 0, 0.35, 1];
 
 // ─── Durations (seconds) ────────────────────────────────────────────────────
-export const DURATION = {
+const DURATION = {
   fast: 0.18,
   base: 0.45,
   slow: 0.7,
@@ -75,27 +73,12 @@ export const buildFade = (direction: Direction = 'up', distance: number = DISTAN
   const offset = vec(direction, distance);
   return {
     hidden: {opacity: 0, x: offset.x, y: offset.y},
-    visible: {opacity: 1, x: 0, y: 0, transition: baseTransition} as TargetAndTransition,
+    visible: {opacity: 1, x: 0, y: 0, transition: baseTransition},
   };
 };
 
 /** Soft scale + fade — for portraits, key images, hero CTAs. */
 export const buildScale = (from: number = 0.96): Variants => ({
   hidden: {opacity: 0, scale: from},
-  visible: {opacity: 1, scale: 1, transition: baseTransition} as TargetAndTransition,
+  visible: {opacity: 1, scale: 1, transition: baseTransition},
 });
-
-/** Parent variant that triggers staggered reveal of children. */
-export const buildStagger = (staggerChildren: number = STAGGER.base, delayChildren: number = 0): Variants => ({
-  hidden: {},
-  visible: {
-    transition: {staggerChildren, delayChildren} as Transition,
-  },
-});
-
-// Pre-built common variants for quick consumption.
-export const fadeUp = buildFade('up', DISTANCE.md);
-export const fadeUpSmall = buildFade('up', DISTANCE.sm);
-export const fadeDown = buildFade('down', DISTANCE.sm);
-export const scaleIn = buildScale(0.96);
-export const staggerParent = buildStagger(STAGGER.base);

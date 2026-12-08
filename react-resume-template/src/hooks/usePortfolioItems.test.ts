@@ -5,7 +5,7 @@ import usePortfolioItems from './usePortfolioItems';
 
 // A promise whose resolve/reject we trigger by hand, to control timing
 // relative to unmount.
-const deferred = <T,>() => {
+const deferred = <T>() => {
   let resolve!: (value: T) => void;
   let reject!: (reason?: unknown) => void;
   const promise = new Promise<T>((res, rej) => {
