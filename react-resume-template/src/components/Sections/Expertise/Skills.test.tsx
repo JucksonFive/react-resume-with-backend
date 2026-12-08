@@ -25,12 +25,12 @@ const CREATIVE = ['Unreal Engine', 'Unity', 'Adobe Premiere'];
 describe('Skills', () => {
   it('renders the section heading', () => {
     render(<Skills />);
-    expect(screen.getByRole('heading', {level: 3, name: 'Tools I build with.'})).toBeInTheDocument();
+    expect(screen.getByRole('heading', {level: 2, name: 'Tools I build with.'})).toBeInTheDocument();
   });
 
   it.each(Object.entries(PROFESSIONAL))('lists every %s technology under its category', (category, names) => {
     render(<Skills />);
-    expect(screen.getByRole('heading', {level: 4, name: category})).toBeInTheDocument();
+    expect(screen.getByRole('heading', {level: 3, name: category})).toBeInTheDocument();
     const items = within(screen.getByRole('list', {name: category})).getAllByRole('listitem');
     expect(items.map(item => item.textContent)).toEqual(names);
   });
