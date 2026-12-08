@@ -34,7 +34,7 @@ const TechList: FC<{category: TechCategory}> = ({category}) => (
 );
 
 const Skills: FC = () => (
-  <div className="mt-24 sm:mt-32">
+  <div>
     <Reveal>
       <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">Technical expertise</p>
       <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Tools I build with.</h2>

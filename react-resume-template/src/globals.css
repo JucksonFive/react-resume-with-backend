@@ -11,6 +11,10 @@
   --color-foreground: oklch(0.15 0.015 260);
   --color-card: #ffffff;
   --color-card-foreground: oklch(0.15 0.015 260);
+  --color-kalma-surface: #15141c;
+  --color-kalma-foreground: #efedf4;
+  --color-kalma-muted: #b7b2c4;
+  --color-kalma-link: color-mix(in srgb, var(--color-primary) 45%, white);
   --color-popover: #ffffff;
   --color-popover-foreground: oklch(0.15 0.015 260);
   --color-border: oklch(0.92 0.005 85);
