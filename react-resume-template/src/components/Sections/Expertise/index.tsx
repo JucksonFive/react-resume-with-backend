@@ -1,42 +1,44 @@
-import {FC, memo} from 'react';
+import Image from 'next/image';
+import type {FC} from 'react';
 
-import {SHIPPING_SINCE, yearsSince} from '../../../functions/yearsSince';
-import Reveal from '../../motion/Reveal';
-import {StaggerGroup, StaggerItem} from '../../motion/Stagger';
 import Skills from './Skills';
-import ImpactMetricsTile from './tiles/ImpactMetricsTile';
-import NowBuildingTile from './tiles/NowBuildingTile';
 
-const Expertise: FC = memo(() => {
-  const years = yearsSince(SHIPPING_SINCE);
-  return (
-    <section className="bg-background py-24 sm:py-32 lg:py-40" id="expertise">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">Experienced and got known to</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-            Expertise, not a checklist.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base text-muted-foreground">
-            A few things I&apos;ve learned from my {years} years of shipping software.
+const Expertise: FC = () => (
+  <div className="scroll-mt-16 bg-background text-foreground" id="expertise">
+    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-16 sm:gap-12 sm:px-6 sm:pb-24 lg:px-8">
+      <section
+        aria-labelledby="kalma-title"
+        className="grid items-center gap-5 rounded-xl bg-kalma-surface p-5 text-kalma-foreground sm:p-6 md:grid-cols-[3fr_2fr] md:gap-8">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-kalma-muted">
+            <span aria-hidden className="size-2 rounded-full bg-emerald-500" />
+            Currently building
           </p>
-        </Reveal>
-        <StaggerGroup
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[minmax(180px,auto)] mt-12"
-          stagger={0.1}>
-          <StaggerItem className="md:col-span-2 flex">
-            <ImpactMetricsTile />
-          </StaggerItem>
-          <StaggerItem className="md:col-span-1 flex">
-            <NowBuildingTile />
-          </StaggerItem>
-        </StaggerGroup>
-        <Skills />
-      </div>
-    </section>
-  );
-});
-
-Expertise.displayName = 'Expertise';
+          <h2 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl" id="kalma-title">
+            KALMA
+          </h2>
+          <p className="mt-1 text-sm text-kalma-muted">Perttula Game Studio</p>
+          <p className="mt-3 max-w-md text-base leading-relaxed">
+            A psychological horror game built with Unreal Engine, set in a snowbound northern town.
+          </p>
+          <p className="mt-3 text-sm text-kalma-muted">Unreal Engine · Game Development</p>
+          <a
+            className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm font-medium text-kalma-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            href="https://perttulagamestudio.com">
+            Visit the studio <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <Image
+          alt="A snow-covered street at night in KALMA"
+          className="aspect-video w-full rounded-md object-cover md:aspect-[3/2]"
+          height={562}
+          src="/images/kalma-street.webp"
+          width={1040}
+        />
+      </section>
+      <Skills />
+    </div>
+  </div>
+);
 
 export default Expertise;

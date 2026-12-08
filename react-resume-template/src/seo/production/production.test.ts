@@ -142,17 +142,14 @@ describe('home page initial HTML', () => {
     expect(text).toMatch(/freelance/i);
   });
 
-  it('server-renders the real impact metrics, not the count-up starting value', () => {
-    const metrics = [...document.querySelectorAll('#expertise dl > div')].map(metric => ({
-      value: metric.querySelector('dd')?.textContent?.trim() ?? '',
-      label: metric.querySelector('dt')?.textContent?.trim() ?? '',
-    }));
-    const yearsMetric = metrics.find(metric => metric.label === 'Years shipping software');
-    const yearsInIntro = /my (\d+) years of shipping software/.exec(text)?.[1];
+  it('server-renders the featured KALMA project and its studio link', () => {
+    const project = document.querySelector('#expertise section[aria-labelledby="kalma-title"]');
 
-    expect(metrics.length).toBeGreaterThan(0);
-    metrics.forEach(metric => expect(metric.value, metric.label).not.toMatch(/^0\+?$/));
-    expect(yearsMetric?.value).toBe(yearsInIntro);
+    expect(project?.querySelector('h2')?.textContent?.trim()).toBe('KALMA');
+    expect(project?.textContent).toContain('Perttula Game Studio');
+    expect(project?.textContent).toContain('A psychological horror game built with Unreal Engine');
+    expect(project?.querySelector('a')?.getAttribute('href')).toBe('https://perttulagamestudio.com');
+    expect(project?.querySelector('img')?.getAttribute('alt')).toBe('A snow-covered street at night in KALMA');
   });
 
   it('gives every image an alt attribute', () => {

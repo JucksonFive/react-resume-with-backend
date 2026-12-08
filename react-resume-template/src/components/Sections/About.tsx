@@ -113,7 +113,7 @@ const About: FC<AboutProps> = memo(({initialProfileImage}) => {
   return (
     <section
       aria-labelledby={HEADING_ID}
-      className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40"
+      className="relative overflow-hidden bg-background pt-24 pb-8 sm:pt-32 sm:pb-12 lg:pt-40"
       id={SectionId.About}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
