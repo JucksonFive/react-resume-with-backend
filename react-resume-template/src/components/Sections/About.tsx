@@ -107,7 +107,7 @@ const About: FC<AboutProps> = memo(({initialProfileImage}) => {
 
   const {image: profileImage, isLoading: profileLoading, error: profileError} = useProfileImage(initialProfileImage);
   const profileImageUrl = profileImage
-    ? urlFor(profileImage.imgUrl).width(280).height(280).fit('crop').auto('format').url()
+    ? urlFor(profileImage.imgUrl).width(480).height(480).fit('crop').auto('format').url()
     : null;
 
   return (
