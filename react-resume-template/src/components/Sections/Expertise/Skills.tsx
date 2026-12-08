@@ -16,7 +16,7 @@ import {
   SiVite,
   SiVitest,
 } from 'react-icons/si';
-import {TbShieldLock} from 'react-icons/tb';
+import {TbRobot, TbShieldLock} from 'react-icons/tb';
 import {VscBeaker, VscGitPullRequest} from 'react-icons/vsc';
 
 import {cn} from '@/lib/utils';
@@ -81,6 +81,7 @@ const PROFESSIONAL_STACK: readonly TechCategory[] = [
       {name: 'LangChain', Icon: SiLangchain, color: 'text-[#1C3C3C]', href: 'https://python.langchain.com/docs/introduction/'},
       {name: 'GitHub Copilot', Icon: GoCopilot, color: 'text-foreground', href: 'https://docs.github.com/en/copilot'},
       {name: 'Claude Code', Icon: BsAnthropic, color: 'text-[#D97757]', href: 'https://docs.anthropic.com/en/docs/claude-code/overview'},
+      {name: 'OpenClaw', Icon: TbRobot, color: 'text-foreground', href: 'https://openclaw.ai/'},
     ],
   },
 ];
