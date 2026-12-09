@@ -134,7 +134,7 @@ describe('home page initial HTML', () => {
   });
 
   it('includes the about text, skills and contact details without JavaScript', () => {
-    expect(text).toContain('full-stack developer based in Nurmijärvi, Finland');
+    expect(text).toContain('full-stack developer based in Tammisaari, Finland');
     ['TypeScript', 'React', 'Java', 'Spring Boot', 'Python', 'Node.js', 'AWS', 'Playwright'].forEach(skill =>
       expect(text).toContain(skill),
     );

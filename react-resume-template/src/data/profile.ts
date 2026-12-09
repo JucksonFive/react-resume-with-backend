@@ -36,7 +36,7 @@ export interface Profile {
   readonly email: string;
   readonly education: ProfileEducation;
   readonly links: ProfileLinks;
-  /** Short, self-contained, citable summary rendered under the About heading. */
+  /** Short, self-contained, citable introduction rendered under the About heading. */
   readonly summary: string;
   /** Freelance and consulting services; each phrase must appear in the visible About text. */
   readonly services: ReadonlyArray<string>;
@@ -46,15 +46,14 @@ export const profile: Profile = {
   name: 'Jukka-Pekka Lappalainen',
   alternateName: 'Jukkis',
   jobTitle: 'Full-Stack Developer',
-  location: {locality: 'Nurmijärvi', countryName: 'Finland', countryCode: 'FI'},
+  location: {locality: 'Tammisaari', countryName: 'Finland', countryCode: 'FI'},
   email: 'jukka-pekka.lappalainen@outlook.com',
   education: {institution: 'University of Jyväskylä', url: 'https://www.jyu.fi/en', field: 'ICT'},
   links: {
     github: 'https://github.com/JucksonFive',
     linkedin: 'https://www.linkedin.com/in/jukka-pekka-lappalainen-0365001a7/',
   },
-  summary:
-    'Full-stack developer based in Nurmijärvi, Finland. I build web applications with TypeScript and React, Java and Spring Boot, Python and Node.js, deployed on AWS with CI/CD and automated tests. Available for freelance and consulting work.',
+  summary: 'I build software, solve problems, and enjoy figuring out how things work.',
   services: ['Full-stack web application development', 'AWS cloud and CI/CD pipelines', 'Test automation'],
 };
 
