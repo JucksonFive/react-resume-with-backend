@@ -56,7 +56,7 @@ const Home = memo(({content}: HomeProps): ReactElement => (
       <About initialProfileImage={content === null ? undefined : content.profileImage} />
       <Expertise />
       <Projects initialItems={content?.portfolioItems} />
-      <Testimonials />
+      <Testimonials quoteBackgroundImage={content?.quoteBackgroundImage} />
     </main>
     <Footer />
   </Page>

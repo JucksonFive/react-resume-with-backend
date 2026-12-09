@@ -1,8 +1,9 @@
 import classNames from 'classnames';
 import {FC, memo, UIEventHandler, useCallback, useEffect, useRef, useState} from 'react';
 
+import {urlFor} from '../../client';
 import {SectionId, testimonial} from '../../data/data';
-import type {Testimonial} from '../../data/dataDef';
+import type {SanityQuoteBackground, Testimonial} from '../../data/dataDef';
 import useInterval from '../../hooks/useInterval';
 import useWindow from '../../hooks/useWindow';
 import QuoteIcon from '../Icon/QuoteIcon';
@@ -10,7 +11,7 @@ import Reveal from '../motion/Reveal';
 
 const HEADING_ID = 'testimonials-heading';
 
-const Testimonials: FC = memo(() => {
+const Testimonials: FC<{quoteBackgroundImage?: SanityQuoteBackground | null}> = memo(({quoteBackgroundImage}) => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [scrollValue, setScrollValue] = useState(0);
 
@@ -59,11 +60,20 @@ const Testimonials: FC = memo(() => {
     return null;
   }
 
+  const bgImageUrl = quoteBackgroundImage
+    ? urlFor(quoteBackgroundImage.quoteBackground).width(1920).auto('format').url()
+    : undefined;
+
   return (
     <section
       aria-labelledby={HEADING_ID}
-      className="bg-[#f7f3ea] py-24 sm:py-32 lg:py-40 border-y border-border"
-      id={SectionId.Testimonials}>
+      className="relative py-24 sm:py-32 lg:py-40 border-y border-border overflow-hidden"
+      id={SectionId.Testimonials}
+      style={
+        bgImageUrl
+          ? {backgroundImage: `url(${bgImageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center'}
+          : {backgroundColor: '#f7f3ea'}
+      }>
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
         <Reveal>
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">Words to live by</p>
