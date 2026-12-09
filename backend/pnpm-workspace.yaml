@@ -1,7 +1,5 @@
-<<<<<<< Updated upstream
 packages:
   - .
-=======
+
 allowBuilds:
   esbuild: false
->>>>>>> Stashed changes
