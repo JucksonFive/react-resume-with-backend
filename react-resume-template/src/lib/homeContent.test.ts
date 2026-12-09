@@ -120,7 +120,11 @@ describe('loadHomeStaticProps', () => {
 
   it('prerenders the content and regenerates it hourly', async () => {
     const result = await loadHomeStaticProps(
-      queryReturning({[PORTFOLIO_ITEMS_QUERY]: [], [PROFILE_QUERY]: [profileImage], [QUOTE_BACKGROUND_QUERY]: [quoteBackground]}),
+      queryReturning({
+        [PORTFOLIO_ITEMS_QUERY]: [],
+        [PROFILE_QUERY]: [profileImage],
+        [QUOTE_BACKGROUND_QUERY]: [quoteBackground],
+      }),
       'build',
       vi.fn(),
     );

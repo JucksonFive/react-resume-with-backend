@@ -69,7 +69,11 @@ const Testimonials: FC<{quoteBackgroundImage?: SanityQuoteBackground | null}> = 
       aria-labelledby={HEADING_ID}
       className="relative py-24 sm:py-32 lg:py-40 border-y border-border overflow-hidden"
       id={SectionId.Testimonials}
-      style={bgImageUrl ? {backgroundImage: `url(${bgImageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center'} : {backgroundColor: '#f7f3ea'}}>
+      style={
+        bgImageUrl
+          ? {backgroundImage: `url(${bgImageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center'}
+          : {backgroundColor: '#f7f3ea'}
+      }>
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
         <Reveal>
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">Words to live by</p>
