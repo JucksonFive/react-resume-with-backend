@@ -31,6 +31,7 @@ export default defineConfig({
         'src/hooks/usePortfolioItems.ts',
         'src/hooks/useProfileImage.ts',
         'src/hooks/useNavObserver.tsx',
+        'src/components/Sections/About.tsx',
       ],
       thresholds: {
         statements: 80,

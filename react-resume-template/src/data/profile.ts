@@ -36,7 +36,7 @@ export interface Profile {
   readonly email: string;
   readonly education: ProfileEducation;
   readonly links: ProfileLinks;
-  /** Short, self-contained, citable summary rendered under the About heading. */
+  /** Short, self-contained, citable introduction rendered beside the About heading. */
   readonly summary: string;
   /** Freelance and consulting services; each phrase must appear in the visible About text. */
   readonly services: ReadonlyArray<string>;
@@ -54,7 +54,7 @@ export const profile: Profile = {
     linkedin: 'https://www.linkedin.com/in/jukka-pekka-lappalainen-0365001a7/',
   },
   summary:
-    'Full-stack developer based in Nurmijärvi, Finland. I build web applications with TypeScript and React, Java and Spring Boot, Python and Node.js, deployed on AWS with CI/CD and automated tests. Available for freelance and consulting work.',
+    "I'm a full-stack developer based in Finland, building reliable web applications with a focus on clean architecture, thoughtful engineering, and continuous improvement.",
   services: ['Full-stack web application development', 'AWS cloud and CI/CD pipelines', 'Test automation'],
 };
 

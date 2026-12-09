@@ -15,6 +15,7 @@ import {type TerminalLine, TypingTerminal} from './About/TypingTerminal';
 
 const HEADING_ID = 'about-heading';
 const PROFILE_ALT = `${profile.name}, ${profile.jobTitle.toLowerCase()}`;
+const AVAILABILITY_STATUS = 'Available for freelance & consulting';
 
 const splitDescription = (description: string): {lead: string; rest: string} => {
   const trimmed = description.trim();
@@ -85,8 +86,9 @@ type AboutProps = Readonly<{
 }>;
 
 /**
- * About section: a static, citable summary followed by the CRT terminal that
- * types out the full biography (also present as screen-reader text in the HTML).
+ * About section: the heading beside a static, citable introduction and the
+ * availability status, followed by the CRT terminal that types out the full
+ * biography (also present as screen-reader text in the HTML).
  *
  * @param props - Optional prerendered profile photo.
  * @returns The About section.
@@ -118,15 +120,23 @@ const About: FC<AboutProps> = memo(({initialProfileImage}) => {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">About</p>
-          <h2
-            className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground"
-            id={HEADING_ID}>
-            A developer who ships, listens, and iterates.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base text-muted-foreground">{profile.summary}</p>
+          <div className="mt-3 grid gap-5 md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
+            <h2
+              className="text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground"
+              id={HEADING_ID}>
+              A developer who ships, listens, and iterates.
+            </h2>
+            <div>
+              <p className="text-base text-muted-foreground lg:text-lg">{profile.summary}</p>
+              <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+                <span aria-hidden className="size-2 shrink-0 rounded-full bg-emerald-500/70" />
+                {AVAILABILITY_STATUS}
+              </p>
+            </div>
+          </div>
         </Reveal>
 
-        <div className="mt-16" ref={tvWrapperRef}>
+        <div className="mt-10" ref={tvWrapperRef}>
           <Reveal direction="scale" fromScale={0.94}>
             <CrtTv
               sticker={
