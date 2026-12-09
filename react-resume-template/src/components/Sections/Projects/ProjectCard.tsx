@@ -50,7 +50,7 @@ const ProjectCard: FC<ProjectCardProps> = memo(({item, onSelect}) => {
     <HoverLift className="h-full">
       <Card
         aria-label={interactive ? `Open details for ${title}` : undefined}
-        className={`group relative overflow-hidden rounded-2xl border-border bg-card p-0 transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-18px_rgba(124,58,237,0.45)] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2${interactive ? ' cursor-pointer' : ''}`}
+        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border-border bg-card p-0 transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-18px_rgba(124,58,237,0.45)] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2${interactive ? ' cursor-pointer' : ''}`}
         onClick={interactive ? handleClick : undefined}
         onKeyDown={interactive ? handleKeyDown : undefined}
         role={interactive ? 'button' : undefined}
@@ -64,7 +64,7 @@ const ProjectCard: FC<ProjectCardProps> = memo(({item, onSelect}) => {
             src={src}
           />
         </div>
-        <CardContent className="flex flex-col gap-3 p-5">
+        <CardContent className="flex flex-1 flex-col gap-3 p-5">
           <h3 className="text-lg font-semibold tracking-tight text-foreground">{title}</h3>
           {outcome ? <p className="line-clamp-2 text-sm text-muted-foreground">{outcome}</p> : null}
           {tags.length > 0 ? (
