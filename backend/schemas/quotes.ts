@@ -1,41 +1,19 @@
 import { defineType, defineField } from "sanity";
 
 export default defineType({
-  name: "quotes",
-  title: "Quotes",
+  name: "quoteBackgroundImage",
+  title: "Quote Background Image",
   type: "document",
   fields: [
     defineField({
-      name: "quote",
-      title: "Quote",
-      type: "text",
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: "author",
-      title: "Author",
-      type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: "authorTitle",
-      title: "Author Title",
+      name: "name",
+      title: "Name",
       type: "string",
     }),
     defineField({
-      name: "authorImage",
-      title: "Author Image",
+      name: "quoteBackground",
+      title: "QuoteBackground",
       type: "image",
-      options: {
-        hotspot: true,
-      },
     }),
   ],
-  preview: {
-    select: {
-      title: "author",
-      subtitle: "quote",
-      media: "authorImage",
-    },
-  },
 });
