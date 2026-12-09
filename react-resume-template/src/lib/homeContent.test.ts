@@ -1,6 +1,6 @@
 import {afterEach, describe, expect, it, vi} from 'vitest';
 
-import type {PortfolioItem, SanityImage} from '../data/dataDef';
+import type {PortfolioItem, SanityImage, SanityQuoteBackground} from '../data/dataDef';
 import {
   fetchHomeContent,
   HOME_RETRY_SECONDS,
@@ -8,6 +8,7 @@ import {
   loadHomeStaticProps,
   PORTFOLIO_ITEMS_QUERY,
   PROFILE_QUERY,
+  QUOTE_BACKGROUND_QUERY,
   type SanityQuery,
 } from './homeContent';
 
@@ -24,6 +25,12 @@ const profileImage: SanityImage = {
   _createdAt: '2024-01-01T00:00:00Z',
   name: 'Profile',
   imgUrl: {asset: {url: 'https://cdn.sanity.io/images/p/me.jpg'}},
+};
+
+const quoteBackground: SanityQuoteBackground = {
+  _id: 'quoteBackground',
+  name: 'quoteBackgroundImage',
+  quoteBackground: {asset: {url: 'https://cdn.sanity.io/images/p/bg.jpg'}},
 };
 
 /** A fake Sanity query that answers each GROQ query from a lookup table. */
@@ -51,11 +58,13 @@ describe('fetchHomeContent', () => {
           portfolioItem('middle', '2025-01-01T00:00:00Z'),
         ],
         [PROFILE_QUERY]: [profileImage, {...profileImage, _id: 'second'}],
+        [QUOTE_BACKGROUND_QUERY]: [quoteBackground],
       }),
     );
 
     expect(content.portfolioItems.map(item => item.title)).toEqual(['newest', 'middle', 'older']);
     expect(content.profileImage).toEqual(profileImage);
+    expect(content.quoteBackgroundImage).toEqual(quoteBackground);
   });
 
   it('skips CMS documents that have no title', async () => {
@@ -74,9 +83,11 @@ describe('fetchHomeContent', () => {
   });
 
   it('treats missing result sets as empty content rather than an error', async () => {
-    const content = await fetchHomeContent(queryReturning({[PORTFOLIO_ITEMS_QUERY]: null, [PROFILE_QUERY]: null}));
+    const content = await fetchHomeContent(
+      queryReturning({[PORTFOLIO_ITEMS_QUERY]: null, [PROFILE_QUERY]: null, [QUOTE_BACKGROUND_QUERY]: null}),
+    );
 
-    expect(content).toEqual({portfolioItems: [], profileImage: null});
+    expect(content).toEqual({portfolioItems: [], profileImage: null, quoteBackgroundImage: null});
   });
 
   it('rejects with a timeout error when Sanity does not answer in time', async () => {
@@ -99,7 +110,7 @@ describe('fetchHomeContent', () => {
     };
 
     await expect(fetchHomeContent(runQuery)).rejects.toThrow('profile failed');
-    expect(signals).toHaveLength(2);
+    expect(signals).toHaveLength(3);
     signals.forEach(signal => expect(signal.aborted).toBe(true));
   });
 });
@@ -109,13 +120,13 @@ describe('loadHomeStaticProps', () => {
 
   it('prerenders the content and regenerates it hourly', async () => {
     const result = await loadHomeStaticProps(
-      queryReturning({[PORTFOLIO_ITEMS_QUERY]: [], [PROFILE_QUERY]: [profileImage]}),
+      queryReturning({[PORTFOLIO_ITEMS_QUERY]: [], [PROFILE_QUERY]: [profileImage], [QUOTE_BACKGROUND_QUERY]: [quoteBackground]}),
       'build',
       vi.fn(),
     );
 
     expect(result).toEqual({
-      props: {content: {portfolioItems: [], profileImage}},
+      props: {content: {portfolioItems: [], profileImage, quoteBackgroundImage: quoteBackground}},
       revalidate: HOME_REVALIDATE_SECONDS,
     });
   });

@@ -1,4 +1,4 @@
-import type {PortfolioItem, SanityImage} from '../data/dataDef';
+import type {PortfolioItem, SanityImage, SanityQuoteBackground} from '../data/dataDef';
 
 /**
  * Sanity content shown on the home page, and the rules for prerendering it.
@@ -10,6 +10,7 @@ import type {PortfolioItem, SanityImage} from '../data/dataDef';
 
 export const PORTFOLIO_ITEMS_QUERY = '*[_type == "portfolioItems"] | order(_updatedAt desc)';
 export const PROFILE_QUERY = '*[_type == "profile"]';
+export const QUOTE_BACKGROUND_QUERY = '*[_type == "quoteBackgroundImage"]';
 
 /** Seconds a prerendered home page is served before it is regenerated in the background. */
 export const HOME_REVALIDATE_SECONDS = 3600;
@@ -21,6 +22,7 @@ const CONTENT_FETCH_TIMEOUT_MS = 10_000;
 export interface HomeContent {
   readonly portfolioItems: ReadonlyArray<PortfolioItem>;
   readonly profileImage: SanityImage | null;
+  readonly quoteBackgroundImage: SanityQuoteBackground | null;
 }
 
 /** Runs a GROQ query; implemented by the Sanity client in production and by fakes in tests. */
@@ -74,14 +76,16 @@ export const fetchHomeContent = async (
   );
 
   try {
-    const [items, profiles] = await Promise.all([
+    const [items, profiles, quoteBackgrounds] = await Promise.all([
       runQuery<ReadonlyArray<unknown> | null>(PORTFOLIO_ITEMS_QUERY, controller.signal),
       runQuery<ReadonlyArray<SanityImage> | null>(PROFILE_QUERY, controller.signal),
+      runQuery<ReadonlyArray<SanityQuoteBackground> | null>(QUOTE_BACKGROUND_QUERY, controller.signal),
     ]);
 
     return {
       portfolioItems: sortPortfolioItems((items ?? []).filter(isPortfolioItem)),
       profileImage: profiles?.[0] ?? null,
+      quoteBackgroundImage: quoteBackgrounds?.[0] ?? null,
     };
   } finally {
     clearTimeout(timer);

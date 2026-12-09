@@ -3,6 +3,16 @@ import {ComponentType, FC, SVGProps} from 'react';
 
 import {IconProps} from '../components/Icon/Icon';
 
+export interface SanityQuoteBackground {
+  _id: string;
+  name: string;
+  quoteBackground: {
+    asset: {
+      url: string;
+    };
+  };
+}
+
 //Portfolio image section
 export interface SanityImage {
   _id: string;
