@@ -106,7 +106,7 @@ const Projects: FC<ProjectsProps> = memo(({initialItems}) => {
           ) : (
             <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" key={filter} stagger={0.06}>
               {filtered.map((item, i) => (
-                <StaggerItem direction="up" key={`${item.title}-${i}`}>
+                <StaggerItem className="h-full" direction="up" key={`${item.title}-${i}`}>
                   <ProjectCard item={item} onSelect={handleSelect} />
                 </StaggerItem>
               ))}
