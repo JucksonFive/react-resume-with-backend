@@ -20,7 +20,7 @@ describe('serializeJsonLd', () => {
     ['angle brackets', '<b>bold</b>'],
     ['ampersands', 'Tom & Jerry'],
     ['line and paragraph separators', 'line\u2028paragraph\u2029end'],
-    ['non-ASCII names', 'Jyväskylä – Nurmijärvi'],
+    ['non-ASCII names', 'Jyväskylä – Tammisaari'],
   ])('round-trips %s back to the original value', (_label, name) => {
     const graph = graphWith(name);
 

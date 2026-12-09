@@ -1,7 +1,7 @@
 {
   "name": "Jukka-Pekka Lappalainen – Full-Stack Developer",
   "short_name": "Jukkis",
-  "description": "Portfolio of Jukka-Pekka Lappalainen, full-stack developer in Nurmijärvi, Finland. Available for freelance and consulting work.",
+  "description": "Portfolio of Jukka-Pekka Lappalainen, full-stack developer in Tammisaari, Finland. Available for freelance and consulting work.",
   "start_url": "/",
   "icons": [{"src": "/images/tabs.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
   "theme_color": "#515455",

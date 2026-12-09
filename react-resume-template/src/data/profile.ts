@@ -46,7 +46,7 @@ export const profile: Profile = {
   name: 'Jukka-Pekka Lappalainen',
   alternateName: 'Jukkis',
   jobTitle: 'Full-Stack Developer',
-  location: {locality: 'Nurmijärvi', countryName: 'Finland', countryCode: 'FI'},
+  location: {locality: 'Tammisaari', countryName: 'Finland', countryCode: 'FI'},
   email: 'jukka-pekka.lappalainen@outlook.com',
   education: {institution: 'University of Jyväskylä', url: 'https://www.jyu.fi/en', field: 'ICT'},
   links: {

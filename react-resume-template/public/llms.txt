@@ -1,6 +1,6 @@
 # Jukka-Pekka Lappalainen
 
-> Full-stack developer based in Nurmijärvi, Finland. Builds web applications with TypeScript and React, Java and Spring Boot, Python and Node.js, deployed on AWS with CI/CD and automated tests. Available for freelance and consulting work.
+> Full-stack developer based in Tammisaari, Finland. Builds web applications with TypeScript and React, Java and Spring Boot, Python and Node.js, deployed on AWS with CI/CD and automated tests. Available for freelance and consulting work.
 
 ## About
 
@@ -18,7 +18,7 @@ Available for freelance and consulting work:
 
 ## Location
 
-Nurmijärvi, Finland
+Tammisaari, Finland
 
 ## Contact
 
