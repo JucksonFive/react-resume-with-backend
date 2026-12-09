@@ -16,12 +16,10 @@ vi.mock('framer-motion', async importOriginal => ({
 
 vi.mock('../../client', () => ({client: {fetch: vi.fn()}, urlFor: vi.fn()}));
 
-it('introduces the developer beside the heading, with availability as a separate status', () => {
+it('names the section after its heading and shows the citable introduction', () => {
   render(<About initialProfileImage={null} />);
-  const section = within(screen.getByRole('region', {name: 'A developer who ships, listens, and iterates.'}));
+  const section = within(screen.getByRole('region', {name: 'Curious by nature. Engineer by choice.'}));
 
-  const intro = section.getByText(profile.summary);
-  expect(intro).toBeVisible();
-  expect(intro).not.toHaveTextContent(/freelance/i);
-  expect(section.getByText('Available for freelance & consulting')).toBeVisible();
+  expect(section.getByText('About me')).toBeVisible();
+  expect(section.getByText(profile.summary)).toBeVisible();
 });
