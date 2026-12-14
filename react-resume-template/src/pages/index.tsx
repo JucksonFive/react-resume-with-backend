@@ -6,6 +6,7 @@ import {client, urlFor} from '../client';
 import Page from '../components/Layout/Page';
 import About from '../components/Sections/About';
 import Expertise from '../components/Sections/Expertise';
+import Skills from '../components/Sections/Expertise/Skills';
 import Footer from '../components/Sections/Footer';
 import Hero from '../components/Sections/Hero';
 import Projects from '../components/Sections/Projects';
@@ -51,10 +52,11 @@ const buildStructuredData = (content: HomeContent | null): ReturnType<typeof bui
 const Home = memo(({content}: HomeProps): ReactElement => (
   <Page meta={homePageMeta} structuredData={buildStructuredData(content)}>
     <Header />
-    <main>
+    <main className="bg-background text-foreground">
       <Hero />
-      <About initialProfileImage={content === null ? undefined : content.profileImage} />
       <Expertise />
+      <About initialProfileImage={content === null ? undefined : content.profileImage} />
+      <Skills />
       <Projects initialItems={content?.portfolioItems} />
       <Testimonials quoteBackgroundImage={content?.quoteBackgroundImage} />
     </main>

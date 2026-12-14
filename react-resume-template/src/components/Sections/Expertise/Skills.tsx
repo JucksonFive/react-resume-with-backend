@@ -1,5 +1,6 @@
-import {FC} from 'react';
+import type {FC} from 'react';
 
+import {SectionId} from '@/data/data';
 import {CREATIVE_STACK, PROFESSIONAL_STACK, type TechCategory} from '@/data/skills';
 import {cn} from '@/lib/utils';
 
@@ -13,9 +14,10 @@ const ITEM_HOVER =
 
 const headingId = (title: string): string => `tools-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
-// Fixed four-column grid so logos line up across every category, on every screen size.
 const TechList: FC<{category: TechCategory}> = ({category}) => (
-  <ul aria-labelledby={headingId(category.title)} className="grid grid-cols-4 gap-x-3 gap-y-8">
+  <ul
+    aria-labelledby={headingId(category.title)}
+    className="grid grid-cols-3 gap-x-2 gap-y-6 min-[380px]:grid-cols-4 sm:grid-cols-5">
     {category.technologies.map(({name, Icon, color, href}) => (
       <li key={name}>
         <a
@@ -24,7 +26,7 @@ const TechList: FC<{category: TechCategory}> = ({category}) => (
           rel="noopener noreferrer"
           target="_blank">
           <Icon aria-hidden className={cn('size-9 shrink-0 sm:size-10', color, ITEM_HOVER)} />
-          <span className={cn('text-xs font-semibold text-balance text-foreground/80 sm:text-sm', ITEM_HOVER)}>
+          <span className={cn('text-sm font-medium text-balance text-foreground/80 sm:text-sm', ITEM_HOVER)}>
             {name}
           </span>
         </a>
@@ -34,16 +36,18 @@ const TechList: FC<{category: TechCategory}> = ({category}) => (
 );
 
 const Skills: FC = () => (
-  <div>
+  <section
+    id={SectionId.Skills}
+    className="mx-auto mt-20 w-[87%] max-w-[73rem] scroll-mt-20 border-t border-border pt-14 lg:mt-28">
     <Reveal>
-      <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">Technical expertise</p>
-      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Tools I build with.</h2>
+      <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">Technical skills</p>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">Tools I build with.</h2>
       <p className="mt-3 max-w-2xl text-base text-muted-foreground">
         Technologies I use to build, ship and maintain software.
       </p>
     </Reveal>
 
-    <StaggerGroup className="mt-14 grid grid-cols-1 gap-y-14 lg:grid-cols-2 lg:gap-x-20 lg:gap-y-16" stagger={0.08}>
+    <StaggerGroup className="mt-12 grid grid-cols-1 gap-y-14 lg:grid-cols-2 lg:gap-x-20 lg:gap-y-16" stagger={0.08}>
       {PROFESSIONAL_STACK.map(category => (
         <StaggerItem key={category.title}>
           <h3 className={cn(CATEGORY_HEADING, 'mb-6')} id={headingId(category.title)}>
@@ -55,7 +59,7 @@ const Skills: FC = () => (
     </StaggerGroup>
 
     {/* Personal work sits apart from the professional stack: own row, divider, side note. */}
-    <Reveal className="mt-16 grid grid-cols-1 gap-y-6 border-t border-border pt-12 lg:mt-20 lg:grid-cols-2 lg:gap-x-20 lg:pt-16">
+    <Reveal className="mt-12 grid grid-cols-1 gap-y-6 border-t border-border pt-10 lg:grid-cols-2 lg:gap-x-20">
       <div>
         <h3 className={CATEGORY_HEADING} id={headingId(CREATIVE_STACK.title)}>
           {CREATIVE_STACK.title}
@@ -66,7 +70,7 @@ const Skills: FC = () => (
       </div>
       <TechList category={CREATIVE_STACK} />
     </Reveal>
-  </div>
+  </section>
 );
 
 Skills.displayName = 'Skills';

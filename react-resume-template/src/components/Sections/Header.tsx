@@ -23,9 +23,9 @@ const Header: FC = memo(() => {
   const navSections: NavEntry[] = useMemo(
     () => [
       {id: SectionId.About, label: 'About'},
-      {id: SectionId.Expertise, label: 'Expertise'},
+      {id: SectionId.Skills, label: 'Skills'},
       {id: SectionId.Projects, label: 'Projects'},
-      {id: SectionId.Testimonials, label: 'Testimonials'},
+      {id: SectionId.Testimonials, label: 'Thoughts'},
     ],
     [],
   );
@@ -77,18 +77,18 @@ const DesktopNav: FC<NavProps & {scrolled: boolean}> = memo(({navSections, curre
       id={headerID}
       initial={shouldReduceMotion ? false : {y: -32, opacity: 0}}
       transition={{duration: 0.5, ease: EASE_OUT, delay: 0.1}}>
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+      <nav className="mx-auto flex relative w-[89%] max-w-[93rem] items-center justify-between py-4">
         <Link
           className={classNames(
-            'rounded-md text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+            'rounded-md text-3xl font-extrabold tracking-tighter transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
             scrolled
               ? 'text-foreground hover:text-primary'
               : 'text-white/90 hover:text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]',
           )}
           href="/#hero">
-          JP
+          JP<span className={scrolled ? 'text-primary' : 'text-violet-300'}>.</span>
         </Link>
-        <ul className="flex items-center gap-6">
+        <ul className="flex items-center gap-6 md:absolute md:left-1/2 md:-translate-x-1/2">
           {navSections.map(s => (
             <li key={s.id}>
               <NavItem current={s.id === currentSection} entry={s} scrolled={scrolled} />
@@ -170,11 +170,11 @@ interface NavItemProps {
 const NavItem: FC<NavItemProps> = memo(({entry, current, scrolled = true, onClick, mobile}) => {
   const base =
     'relative rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
-  const desktop = 'px-1.5 py-1';
+  const desktop = 'px-1.5 py-3 md:text-base';
   const mob = 'px-3 py-2 text-base hover:bg-muted';
   const desktopInactive = scrolled
     ? 'text-muted-foreground hover:text-foreground'
-    : 'text-white/75 hover:text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]';
+    : 'text-white hover:text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]';
   const desktopActiveText = scrolled ? 'text-primary' : 'text-white drop-shadow-[0_1px_10px_rgba(0,0,0,0.5)]';
   const mobileActive = 'text-primary';
   const mobileInactive = 'text-foreground';
@@ -185,7 +185,7 @@ const NavItem: FC<NavItemProps> = memo(({entry, current, scrolled = true, onClic
 
   return (
     <Link
-      aria-current={current ? 'page' : undefined}
+      aria-current={current ? 'location' : undefined}
       className={classNames(base, mobile ? mob : desktop, stateClasses)}
       href={`/#${entry.id}`}
       onClick={onClick}>

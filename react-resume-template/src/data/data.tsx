@@ -15,6 +15,7 @@ export const SectionId = {
   About: 'about',
   Contact: 'contact',
   Expertise: 'expertise',
+  Skills: 'skills',
   Projects: 'projects',
   Stats: 'stats',
   Testimonials: 'testimonials',
@@ -26,7 +27,7 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
  * About section
  */
 export const aboutData: About = {
-  // Paragraphs are separated by blank lines; the first one is the terminal's lead.
+  // Paragraphs are separated by blank lines; the first appears beside the terminal.
   // Every phrase in `profile.services` and `KNOWS_ABOUT_TOPICS` (src/seo/structuredData.ts)
   // must appear here verbatim, because structured data may only claim what the page shows.
   description: [
@@ -54,16 +55,16 @@ export const testimonial: TestimonialSection = {
   imageSrc: testimonialImage,
   testimonials: [
     {
-      name: 'Steve Jobs',
-      text: "Your work is going to fill a large part of your life, and the only way to be truly satisfied is to do what you believe is great work. And the only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle. As with all matters of the heart, you'll know when you find it.",
+      name: 'Craig Bruce',
+      text: 'It’s hardware that makes a machine fast. It’s software that makes a fast machine slow.',
     },
     {
       name: 'Emo Philips',
       text: 'A computer once beat me at chess, but it was no match for me at kick boxing.',
     },
     {
-      name: 'Craig Bruce',
-      text: 'It’s hardware that makes a machine fast. It’s software that makes a fast machine slow.',
+      name: 'Steve Jobs',
+      text: 'The only way to do great work is to love what you do.',
     },
     {
       name: 'Homer Simpson, in response to the message, “Press any key”',

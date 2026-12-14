@@ -65,7 +65,7 @@ export interface TestimonialSection {
   testimonials: Testimonial[];
 }
 
-export interface Testimonial {
+interface Testimonial {
   name: string;
   text: string;
 }

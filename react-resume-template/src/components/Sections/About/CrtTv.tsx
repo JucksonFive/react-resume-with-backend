@@ -30,7 +30,7 @@ export const CrtTv: FC<CrtTvProps> = ({children, className, sticker}) => {
 
       {/* Outer bezel — dark plastic, subtly beveled */}
       <div
-        className="relative rounded-[28px] p-5 sm:rounded-[32px] sm:p-10 md:p-12"
+        className="relative rounded-[28px] p-3 sm:p-4"
         style={{
           background: 'linear-gradient(155deg, #2a2a2e 0%, #1a1a1d 35%, #121214 70%, #0e0e10 100%)',
           boxShadow: [
@@ -43,7 +43,7 @@ export const CrtTv: FC<CrtTvProps> = ({children, className, sticker}) => {
         }}>
         {/* Picture tube wrapper — inset frame around the glass (the "CRT front mask") */}
         <div
-          className="relative rounded-[20px] p-2.5 sm:rounded-[24px] sm:p-5 md:p-6"
+          className="relative rounded-[20px] p-1.5 sm:rounded-[24px] sm:p-2"
           style={{
             background: 'linear-gradient(175deg, #0a0a0b 0%, #050506 60%, #000 100%)',
             boxShadow: [
@@ -54,7 +54,7 @@ export const CrtTv: FC<CrtTvProps> = ({children, className, sticker}) => {
           }}>
           {/* Glass screen surface */}
           <div
-            className="relative aspect-[10/7] w-full overflow-hidden rounded-[16px] sm:aspect-[16/10]"
+            className="relative h-80 w-full overflow-hidden rounded-[16px] sm:h-96 lg:h-80"
             style={{
               background: 'radial-gradient(ellipse at 50% 45%, #1a0f2e 0%, #0c0720 55%, #050210 100%)',
               boxShadow: [
@@ -76,7 +76,7 @@ export const CrtTv: FC<CrtTvProps> = ({children, className, sticker}) => {
                       y: [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
                     }
               }
-              className="absolute inset-0 flex items-stretch justify-stretch p-6 sm:p-10 md:p-14"
+              className="absolute inset-0 flex items-stretch justify-stretch p-4 sm:p-6"
               style={{
                 color: '#e9d7ff',
                 textShadow: shouldReduceMotion

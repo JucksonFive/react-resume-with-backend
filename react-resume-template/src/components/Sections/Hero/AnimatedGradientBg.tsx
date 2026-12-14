@@ -16,31 +16,38 @@ const AnimatedGradientBg: FC = () => {
     <div aria-hidden="true" className="absolute inset-0 -z-0 overflow-hidden" ref={ref}>
       {/* Photo background (parallax) */}
       <motion.div className="absolute inset-0" style={shouldReduceMotion ? undefined : {y: photoY, scale: photoScale}}>
-        <Image alt="" className="object-cover" fill priority sizes="100vw" src="/images/hero-bg.webp" />
+        <Image
+          alt=""
+          className="object-cover lg:object-[50%_16%]"
+          fill
+          preload
+          sizes="100vw"
+          src="/images/hero-bg.webp"
+        />
       </motion.div>
 
       {/* Dark gradient overlay — improves text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
+      <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/30 to-black/80" />
 
       {/* Subtle violet tint to match the brand palette */}
-      <div className="absolute inset-0 bg-violet-900/15 mix-blend-overlay" />
+      <div className="absolute inset-0 bg-radial-[ellipse_at_50%_36%] from-violet-950/50 to-transparent" />
 
       {/* Floating mist layers (parallax + drift) */}
       {shouldReduceMotion ? (
         <>
-          <div className="absolute left-[-10%] top-[55%] h-[40vmax] w-[70vmax] rounded-full bg-white/25 blur-3xl" />
-          <div className="absolute right-[-15%] top-[35%] h-[35vmax] w-[60vmax] rounded-full bg-white/15 blur-3xl" />
+          <div className="absolute left-[-10%] top-[55%] h-[40vmax] w-[70vmax] rounded-full bg-white/10 blur-3xl" />
+          <div className="absolute right-[-15%] top-[35%] h-[35vmax] w-[60vmax] rounded-full bg-white/5 blur-3xl" />
         </>
       ) : (
         <motion.div className="absolute inset-0" style={{y: mistY}}>
           <motion.div
             animate={{x: ['-5%', '8%', '-5%'], y: ['0%', '-3%', '0%'], opacity: [0.25, 0.4, 0.25]}}
-            className="absolute left-[-10%] top-[55%] h-[40vmax] w-[70vmax] rounded-full bg-white/25 blur-3xl"
+            className="absolute left-[-10%] top-[55%] h-[40vmax] w-[70vmax] rounded-full bg-white/10 blur-3xl"
             transition={{duration: 22, repeat: Infinity, ease: 'easeInOut'}}
           />
           <motion.div
             animate={{x: ['5%', '-6%', '5%'], y: ['0%', '4%', '0%'], opacity: [0.15, 0.3, 0.15]}}
-            className="absolute right-[-15%] top-[35%] h-[35vmax] w-[60vmax] rounded-full bg-white/15 blur-3xl"
+            className="absolute right-[-15%] top-[35%] h-[35vmax] w-[60vmax] rounded-full bg-white/5 blur-3xl"
             transition={{duration: 28, repeat: Infinity, ease: 'easeInOut', delay: 2}}
           />
           <motion.div

@@ -32,6 +32,9 @@ export default defineConfig({
         'src/hooks/useProfileImage.ts',
         'src/hooks/useNavObserver.tsx',
         'src/components/Sections/About.tsx',
+        'src/components/Sections/Expertise/{index,Skills,KalmaGallery}.tsx',
+        'src/components/Sections/Projects/{index,ProjectCard}.tsx',
+        'src/components/Sections/Testimonials.tsx',
       ],
       thresholds: {
         statements: 80,
