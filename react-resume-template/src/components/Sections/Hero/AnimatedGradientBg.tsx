@@ -1,9 +1,8 @@
-import {motion, useReducedMotion, useScroll, useTransform} from 'framer-motion';
+import {motion, useScroll, useTransform} from 'framer-motion';
 import Image from 'next/image';
-import {FC, useRef} from 'react';
+import {type FC, type PropsWithChildren, useRef} from 'react';
 
-const AnimatedGradientBg: FC = () => {
-  const shouldReduceMotion = useReducedMotion();
+const AnimatedGradientBg: FC<PropsWithChildren<{readonly paused: boolean}>> = ({paused, children}) => {
   const ref = useRef<HTMLDivElement>(null);
   // Scroll-linked parallax for the photo + mist layers. Bound to the hero's
   // own scroll progress so the effect stops cleanly once the hero leaves view.
@@ -15,8 +14,9 @@ const AnimatedGradientBg: FC = () => {
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-0 overflow-hidden" ref={ref}>
       {/* Photo background (parallax) */}
-      <motion.div className="absolute inset-0" style={shouldReduceMotion ? undefined : {y: photoY, scale: photoScale}}>
-        <Image alt="" className="object-cover" fill priority sizes="100vw" src="/images/hero-bg.webp" />
+      <motion.div className="absolute inset-0" style={paused ? undefined : {y: photoY, scale: photoScale}}>
+        <Image alt="" className="object-cover" fill preload sizes="100vw" src="/images/hero-bg.webp" />
+        {children}
       </motion.div>
 
       {/* Dark gradient overlay — improves text legibility */}
@@ -26,7 +26,7 @@ const AnimatedGradientBg: FC = () => {
       <div className="absolute inset-0 bg-violet-900/15 mix-blend-overlay" />
 
       {/* Floating mist layers (parallax + drift) */}
-      {shouldReduceMotion ? (
+      {paused ? (
         <>
           <div className="absolute left-[-10%] top-[55%] h-[40vmax] w-[70vmax] rounded-full bg-white/25 blur-3xl" />
           <div className="absolute right-[-15%] top-[35%] h-[35vmax] w-[60vmax] rounded-full bg-white/15 blur-3xl" />

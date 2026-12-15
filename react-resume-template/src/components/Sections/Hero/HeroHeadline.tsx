@@ -1,4 +1,4 @@
-import {AnimatePresence, motion, useReducedMotion} from 'framer-motion';
+import {AnimatePresence, motion} from 'framer-motion';
 import {FC, useEffect, useState} from 'react';
 
 import {profile} from '../../../data/profile';
@@ -13,17 +13,16 @@ const ROLES: readonly string[] = ['ships products', 'writes clean TS', 'obsesses
  *
  * @returns The headline and tagline.
  */
-const HeroHeadline: FC = () => {
-  const shouldReduceMotion = useReducedMotion();
+const HeroHeadline: FC<{readonly paused: boolean}> = ({paused}) => {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
+    if (paused) return;
     const id = globalThis.setInterval(() => {
       setRoleIndex(i => (i + 1) % ROLES.length);
     }, 2800);
     return () => globalThis.clearInterval(id);
-  }, [shouldReduceMotion]);
+  }, [paused]);
 
   const currentRole = ROLES[roleIndex];
 
@@ -45,8 +44,8 @@ const HeroHeadline: FC = () => {
       </h1>
       <p className="mt-6 text-lg text-zinc-200/90 max-w-xl mx-auto drop-shadow-[0_1px_10px_rgba(0,0,0,0.5)]">
         A full-stack engineer who{' '}
-        {shouldReduceMotion ? (
-          <span className="font-medium text-white">{ROLES[0]}</span>
+        {paused ? (
+          <span className="font-medium text-white">{currentRole}</span>
         ) : (
           <span className="inline-block min-w-[10ch] text-left align-baseline">
             <AnimatePresence initial={false} mode="wait">
