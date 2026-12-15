@@ -15,7 +15,7 @@ vi.mock('framer-motion', async importOriginal => ({
 const PROFESSIONAL = {
   Frontend: ['TypeScript', 'React', 'Vite', 'Tailwind CSS'],
   Backend: ['Java', 'Spring Boot', 'Python', 'Node.js'],
-  'Cloud & DevOps': ['AWS', 'GitHub Actions', 'CI/CD', 'OIDC / IAM'],
+  'Cloud & DevOps': ['AWS', 'GitHub Actions', 'CI/CD', 'Datadog'],
   'Testing & Quality': ['Playwright', 'Vitest', 'Jest'],
   'AI & Automation': ['LLM APIs', 'LangChain', 'GitHub Copilot', 'Claude Code', 'OpenClaw'],
 };
