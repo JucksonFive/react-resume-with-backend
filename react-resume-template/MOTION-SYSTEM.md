@@ -38,8 +38,6 @@ product site: restrained, cohesive, hardware-accelerated, accessible.
 | **Scroll-progress accent line**                                | `Header.tsx`                                              | Thin gradient bar at header's bottom edge, scaled by spring-smoothed `scrollYProgress`. Calm, ambient, informative.                      |
 | **Header slide-down + fade on mount**                          | `Header.tsx`                                              | The nav settles in after content has loaded, not before.                                                                                 |
 | **Mobile menu spring slide-in**                                | `Header.tsx`                                              | Springs (rather than linear) read as "physical" panels on touch devices.                                                                 |
-| **Animated dot indicator**                                     | `Testimonials.tsx`                                        | Active dot widens and glows; inactive dots scale on hover — far more affordant than a flat color swap.                                   |
-| **Testimonial card scale + fade**                              | `Testimonials.tsx`                                        | Soft scale (0.98 → 1.0) alongside opacity makes transitions feel like layered cards rather than crossfade.                               |
 | **Magnetic back-to-top button**                                | `Footer.tsx`                                              | Mirrors hero CTA personality at the bottom — bookends the experience.                                                                    |
 
 ---
@@ -173,6 +171,6 @@ The whole `[data-anim]` block is wrapped in `@media (prefers-reduced-motion: no-
 
 - Replace the `<motion.div style={{y: photoY, scale: photoScale}}>` wrapper with a plain `<div>`.
 
-**More delicate testimonial transitions:**
+**Quote navigation:**
 
-- `Testimonials.tsx` `TestimonialCard`: change `scale-[0.98]` → `scale-[0.995]` and `duration-700` → `duration-500`.
+- `Testimonials.tsx` starts with a static quote. Play advances the selection every ten seconds. Choosing a quote stops rotation.
