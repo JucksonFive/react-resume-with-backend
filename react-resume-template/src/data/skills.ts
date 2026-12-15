@@ -16,7 +16,7 @@ import {
   SiVite,
   SiVitest,
 } from 'react-icons/si';
-import {TbRobot, TbShieldLock} from 'react-icons/tb';
+import {TbRobot} from 'react-icons/tb';
 import {VscBeaker, VscGitPullRequest} from 'react-icons/vsc';
 
 /**
@@ -74,12 +74,6 @@ export const PROFESSIONAL_STACK: ReadonlyArray<TechCategory> = [
         Icon: VscGitPullRequest,
         color: 'text-primary',
         href: 'https://docs.github.com/en/actions/use-cases-and-examples/creating-an-example-workflow',
-      },
-      {
-        name: 'OIDC / IAM',
-        Icon: TbShieldLock,
-        color: 'text-[#FF9900]',
-        href: 'https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect',
       },
       {name: 'Datadog', Icon: SiDatadog, color: 'text-[#632CA6]', href: 'https://docs.datadoghq.com/'},
     ],

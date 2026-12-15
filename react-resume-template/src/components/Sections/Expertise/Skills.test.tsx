@@ -15,7 +15,7 @@ vi.mock('framer-motion', async importOriginal => ({
 const PROFESSIONAL = {
   Frontend: ['TypeScript', 'React', 'Vite', 'Tailwind CSS'],
   Backend: ['Java', 'Spring Boot', 'Python', 'Node.js'],
-  'Cloud & DevOps': ['AWS', 'GitHub Actions', 'CI/CD', 'OIDC / IAM', 'Datadog'],
+  'Cloud & DevOps': ['AWS', 'GitHub Actions', 'CI/CD', 'Datadog'],
   'Testing & Quality': ['Playwright', 'Vitest', 'Jest'],
   'AI & Automation': ['LLM APIs', 'LangChain', 'GitHub Copilot', 'Claude Code', 'OpenClaw'],
 };
@@ -53,7 +53,7 @@ describe('Skills', () => {
   it('hides logos from assistive tech so each item is announced once, by name', () => {
     const {container} = render(<Skills />);
     const logos = container.querySelectorAll('li svg');
-    expect(logos).toHaveLength(24);
+    expect(logos).toHaveLength(23);
     logos.forEach(logo => expect(logo).toHaveAttribute('aria-hidden', 'true'));
   });
 });
