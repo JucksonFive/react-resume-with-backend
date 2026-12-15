@@ -3,6 +3,7 @@ import {BsAnthropic, BsOpenai} from 'react-icons/bs';
 import {FaAws, FaFilm, FaJava, FaNodeJs, FaReact} from 'react-icons/fa6';
 import {GoCopilot} from 'react-icons/go';
 import {
+  SiDatadog,
   SiGithubactions,
   SiJest,
   SiLangchain,
@@ -80,6 +81,7 @@ export const PROFESSIONAL_STACK: ReadonlyArray<TechCategory> = [
         color: 'text-[#FF9900]',
         href: 'https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect',
       },
+      {name: 'Datadog', Icon: SiDatadog, color: 'text-[#632CA6]', href: 'https://docs.datadoghq.com/'},
     ],
   },
   {
