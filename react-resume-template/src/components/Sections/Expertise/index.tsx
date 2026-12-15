@@ -5,7 +5,7 @@ import {SectionId} from '../../../data/data';
 import KalmaGallery from './KalmaGallery';
 
 const Expertise: FC = () => (
-  <div className="mx-auto mt-8 w-[87%] max-w-[73rem] scroll-mt-24 md:mt-14" id={SectionId.Expertise}>
+  <div className="mx-auto w-[87%] max-w-[73rem] scroll-mt-24" id={SectionId.Expertise}>
     <section
       aria-labelledby="kalma-title"
       className="grid overflow-hidden rounded-3xl bg-kalma-surface text-kalma-foreground shadow-lg md:grid-cols-[45%_55%]">

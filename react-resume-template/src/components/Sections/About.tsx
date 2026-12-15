@@ -58,12 +58,26 @@ const buildTerminalLines = (items: Item[], name: string): TerminalLine[] => {
   return lines;
 };
 
-const buildDescriptionLines = (description: string): TerminalLine[] =>
-  description
-    .split(/\n{2,}/)
-    .map(paragraph => paragraph.trim())
-    .filter(Boolean)
-    .flatMap(text => [{text: ''}, {text}]);
+const buildDescriptionLines = (lead: string, rest: string): TerminalLine[] => {
+  const normalizeParagraph = (p: string): string => p.replace(/\s+/g, ' ').trim();
+  const paragraphs: string[] = [];
+  const leadClean = normalizeParagraph(lead);
+  if (leadClean) paragraphs.push(leadClean);
+  if (rest) {
+    rest
+      .split(/\n{2,}/)
+      .map(normalizeParagraph)
+      .filter(Boolean)
+      .forEach(p => paragraphs.push(p));
+  }
+  // Insert a blank line between paragraphs for visual breathing room.
+  const lines: TerminalLine[] = [];
+  paragraphs.forEach((p, i) => {
+    if (i > 0) lines.push({text: ''});
+    lines.push({text: p});
+  });
+  return lines;
+};
 
 type AboutProps = Readonly<{
   /** Profile photo prerendered by `getStaticProps`; `undefined` makes the browser fetch it. */
@@ -72,7 +86,7 @@ type AboutProps = Readonly<{
 
 /**
  * About section: the heading and a static, citable introduction followed by the
- * CRT terminal that types out the remaining biography (also present as screen-reader
+ * CRT terminal that types out the full biography (also present as screen-reader
  * text in the HTML).
  *
  * @param props - Optional prerendered profile photo.
@@ -83,10 +97,14 @@ const About: FC<AboutProps> = memo(({initialProfileImage}) => {
   const {lead, rest} = splitDescription(description);
   const tvWrapperRef = useRef<HTMLDivElement | null>(null);
   const inView = useInView(tvWrapperRef, {margin: '-10% 0px -10% 0px'});
-  const unifiedLines = useMemo<TerminalLine[]>(
-    () => [...buildTerminalLines(aboutItems, profile.name), ...buildDescriptionLines(rest)],
-    [aboutItems, rest],
-  );
+  const unifiedLines = useMemo<TerminalLine[]>(() => {
+    const info = buildTerminalLines(aboutItems, profile.name);
+    const body = buildDescriptionLines(lead, rest);
+    // Blank separator gives visual breathing room between the info block and
+    // the prose. It renders as an empty row (zero-width-space in TypingTerminal
+    // keeps its height).
+    return [...info, {text: ''}, ...body];
+  }, [aboutItems, lead, rest]);
 
   const {image: profileImage, isLoading: profileLoading, error: profileError} = useProfileImage(initialProfileImage);
   const profileImageUrl = profileImage
@@ -94,8 +112,11 @@ const About: FC<AboutProps> = memo(({initialProfileImage}) => {
     : null;
 
   return (
-    <section aria-labelledby={HEADING_ID} className="scroll-mt-24 mt-20 lg:mt-28" id={SectionId.About}>
-      <div className="mx-auto grid w-[87%] max-w-[73rem] items-center gap-12 lg:grid-cols-[1fr_1.13fr] lg:gap-[7%]">
+    <section
+      aria-labelledby={HEADING_ID}
+      className="relative overflow-hidden bg-background pt-24 pb-8 sm:pt-32 sm:pb-12 lg:pt-40"
+      id={SectionId.About}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">About me</p>
           <h2
@@ -104,10 +125,9 @@ const About: FC<AboutProps> = memo(({initialProfileImage}) => {
             Curious by nature. Engineer by choice.
           </h2>
           <p className="mt-3 max-w-2xl text-base text-muted-foreground lg:text-lg">{profile.summary}</p>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground lg:text-lg">{lead}</p>
         </Reveal>
 
-        <div className="min-w-0" ref={tvWrapperRef}>
+        <div className="mt-10" ref={tvWrapperRef}>
           <Reveal direction="scale" fromScale={0.94}>
             <CrtTv
               sticker={

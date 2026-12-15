@@ -27,7 +27,7 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
  * About section
  */
 export const aboutData: About = {
-  // Paragraphs are separated by blank lines; the first appears beside the terminal.
+  // Paragraphs are separated by blank lines; the first one is the terminal's lead.
   // Every phrase in `profile.services` and `KNOWS_ABOUT_TOPICS` (src/seo/structuredData.ts)
   // must appear here verbatim, because structured data may only claim what the page shows.
   description: [

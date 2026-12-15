@@ -54,8 +54,8 @@ const Home = memo(({content}: HomeProps): ReactElement => (
     <Header />
     <main className="bg-background text-foreground">
       <Hero />
-      <Expertise />
       <About initialProfileImage={content === null ? undefined : content.profileImage} />
+      <Expertise />
       <Skills />
       <Projects initialItems={content?.portfolioItems} />
       <Testimonials quoteBackgroundImage={content?.quoteBackgroundImage} />
