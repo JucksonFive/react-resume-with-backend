@@ -136,6 +136,24 @@
   }
 }
 
+/* Safari can paint an inline playback overlay before the first frame.
+   Only decorative forest loops have separate playback buttons. */
+video.forest-loop::-webkit-media-controls {
+  display: none !important;
+}
+
+video.forest-loop::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+video.forest-loop::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+
+video.forest-loop::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+}
+
 /* Hard kill for users who request reduced motion: cancel ALL animation/transition. */
 @media (prefers-reduced-motion: reduce) {
   *,

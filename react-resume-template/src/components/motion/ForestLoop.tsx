@@ -32,7 +32,15 @@ const ForestLoop: FC<ForestLoopProps> = ({src, preload = 'none', className, play
   return (
     <video
       aria-hidden="true"
-      className={cn('absolute inset-0 size-full object-cover', !started && 'opacity-0', className)}
+      className={cn(
+        'forest-loop pointer-events-none absolute inset-0 size-full select-none object-cover',
+        !started && 'opacity-0',
+        className,
+      )}
+      controls={false}
+      disablePictureInPicture
+      disableRemotePlayback
+      inert
       loop
       muted
       onError={() => onFailure(true)}

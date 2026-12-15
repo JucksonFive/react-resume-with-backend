@@ -17,11 +17,17 @@ it('keeps the original image visible until playback starts and pauses when off s
   const video = container.querySelector('video');
   if (!video) throw new Error('Missing hero video');
   expect(video).toHaveAttribute('preload', 'none');
+  expect(video).toHaveAttribute('inert');
+  expect(video).toHaveClass('forest-loop', 'pointer-events-none');
+  expect(video.controls).toBe(false);
+  expect(video.playsInline).toBe(true);
+  expect(video.muted).toBe(true);
   expect(video).toHaveClass('opacity-0');
   rerender(<ForestLoop src="/images/hero-forest.mp4" {...props} playing />);
   expect(play).toHaveBeenCalledOnce();
   fireEvent.playing(video);
   expect(video).not.toHaveClass('opacity-0');
+  expect(video.controls).toBe(false);
   rerender(<ForestLoop src="/images/hero-forest.mp4" {...props} playing={false} />);
   expect(pause).toHaveBeenCalledOnce();
 });
