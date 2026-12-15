@@ -1,11 +1,14 @@
+import {useInView} from 'framer-motion';
 import {Pause, Play} from 'lucide-react';
-import {type FC, memo, useState} from 'react';
+import {type FC, memo, useRef, useState} from 'react';
 
 import {urlFor} from '../../client';
 import {SectionId, testimonial} from '../../data/data';
 import type {SanityQuoteBackground} from '../../data/dataDef';
 import useInterval from '../../hooks/useInterval';
+import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import QuoteIcon from '../Icon/QuoteIcon';
+import ForestLoop from '../motion/ForestLoop';
 
 const {testimonials} = testimonial;
 
@@ -13,6 +16,13 @@ const Testimonials: FC<{quoteBackgroundImage?: SanityQuoteBackground | null}> = 
   const [activeIndex, setActiveIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const active = testimonials[activeIndex];
+  const section = useRef<HTMLElement>(null);
+  const nearby = useInView(section, {margin: '240px 0px', once: true});
+  const visible = useInView(section);
+  const reducedMotion = usePrefersReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const showVideo = nearby && !reducedMotion && !failed;
 
   const chooseQuote = (index: number): void => {
     setPlaying(false);
@@ -29,8 +39,28 @@ const Testimonials: FC<{quoteBackgroundImage?: SanityQuoteBackground | null}> = 
     <section
       aria-labelledby="testimonials-heading"
       className="relative isolate mt-20 scroll-mt-16 bg-cover bg-bottom px-5 pt-24 pb-40 text-center text-foreground lg:mt-28 lg:pt-36 lg:pb-52"
+      ref={section}
       id={SectionId.Testimonials}
       style={{backgroundImage: 'url(' + background + ')'}}>
+      {showVideo && (
+        <>
+          <ForestLoop
+            className="-z-20 object-bottom"
+            src="/images/thoughts-forest.mp4"
+            preload="auto"
+            playing={visible && !paused}
+            onBlocked={setPaused}
+            onFailure={setFailed}
+          />
+          <button
+            type="button"
+            aria-label={paused ? 'Play landscape animation' : 'Pause landscape animation'}
+            className="absolute bottom-6 left-6 grid size-11 cursor-pointer place-items-center rounded-full border border-white/40 bg-black/50 text-white hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:bottom-8 sm:left-8"
+            onClick={() => setPaused(value => !value)}>
+            {paused ? <Play aria-hidden className="size-5" /> : <Pause aria-hidden className="size-5" />}
+          </button>
+        </>
+      )}
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-linear-to-b from-background via-background/65 to-kalma-surface/40"

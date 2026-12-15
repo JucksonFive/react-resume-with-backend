@@ -1,10 +1,11 @@
 import {useInView} from 'framer-motion';
 import {Pause, Play} from 'lucide-react';
-import {type FC, memo, useRef, useState, useSyncExternalStore} from 'react';
+import {type FC, memo, useRef, useState} from 'react';
 
 import {SectionId} from '../../../data/data';
+import usePrefersReducedMotion from '../../../hooks/usePrefersReducedMotion';
+import ForestLoop from '../../motion/ForestLoop';
 import AnimatedGradientBg from './AnimatedGradientBg';
-import ForestLoop from './ForestLoop';
 import HeroCTA from './HeroCTA';
 import HeroHeadline from './HeroHeadline';
 
@@ -16,14 +17,6 @@ import HeroHeadline from './HeroHeadline';
 const HEADLINE_ENTRANCE = 'motion-safe:animate-hero-settle motion-safe:[animation-delay:150ms]';
 const CTA_ENTRANCE = 'motion-safe:animate-hero-rise motion-safe:[animation-delay:270ms]';
 
-const motionQuery = (): MediaQueryList => window.matchMedia('(prefers-reduced-motion: reduce)');
-const prefersReducedMotion = (): boolean => motionQuery().matches;
-const subscribeToMotion = (notify: () => void): (() => void) => {
-  const query = motionQuery();
-  query.addEventListener('change', notify);
-  return () => query.removeEventListener('change', notify);
-};
-
 /**
  * Full-viewport hero with the identity headline and primary calls to action.
  *
@@ -32,7 +25,7 @@ const subscribeToMotion = (notify: () => void): (() => void) => {
 const Hero: FC = memo(() => {
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section);
-  const reduceMotion = useSyncExternalStore(subscribeToMotion, prefersReducedMotion, () => true);
+  const reduceMotion = usePrefersReducedMotion();
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
   const motionDisabled = reduceMotion || paused;
@@ -44,7 +37,12 @@ const Hero: FC = memo(() => {
       ref={section}>
       <AnimatedGradientBg paused={motionDisabled}>
         {!reduceMotion && !failed && (
-          <ForestLoop playing={visible && !paused} onBlocked={setPaused} onFailure={setFailed} />
+          <ForestLoop
+            src="/images/hero-forest.mp4"
+            playing={visible && !paused}
+            onBlocked={setPaused}
+            onFailure={setFailed}
+          />
         )}
       </AnimatedGradientBg>
       {!reduceMotion && !failed && (
