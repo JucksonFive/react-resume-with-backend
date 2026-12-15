@@ -174,3 +174,7 @@ The whole `[data-anim]` block is wrapped in `@media (prefers-reduced-motion: no-
 **Quote navigation:**
 
 - `Testimonials.tsx` starts with a static quote. Play advances the selection every ten seconds. Choosing a quote stops rotation.
+
+## Forest hero
+
+The original WebP is the initial frame and fallback. The silent 12-second loop in `public/images/hero-forest.mp4` uses the same 1536 × 1024 crop. Both layers share one parallax transform. Playback starts in view and pauses offscreen. With reduced motion, the video is never mounted. The hero’s pause control also stops the mist and tagline rotation.
