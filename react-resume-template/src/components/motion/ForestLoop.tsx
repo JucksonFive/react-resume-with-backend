@@ -1,12 +1,17 @@
 import {type FC, useEffect, useRef, useState} from 'react';
 
+import {cn} from '@/lib/utils';
+
 interface ForestLoopProps {
+  readonly src: string;
+  readonly preload?: 'none' | 'auto';
+  readonly className?: string;
   readonly playing: boolean;
   readonly onBlocked: (blocked: true) => void;
   readonly onFailure: (failed: true) => void;
 }
 
-const ForestLoop: FC<ForestLoopProps> = ({playing, onBlocked, onFailure}) => {
+const ForestLoop: FC<ForestLoopProps> = ({src, preload = 'none', className, playing, onBlocked, onFailure}) => {
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   useEffect(() => {
@@ -27,17 +32,15 @@ const ForestLoop: FC<ForestLoopProps> = ({playing, onBlocked, onFailure}) => {
   return (
     <video
       aria-hidden="true"
-      className={
-        started ? 'absolute inset-0 size-full object-cover' : 'absolute inset-0 size-full object-cover opacity-0'
-      }
+      className={cn('absolute inset-0 size-full object-cover', !started && 'opacity-0', className)}
       loop
       muted
       onError={() => onFailure(true)}
       onPlaying={() => setStarted(true)}
       playsInline
-      preload="none"
+      preload={preload}
       ref={video}
-      src="/images/hero-forest.mp4"
+      src={src}
       tabIndex={-1}
     />
   );

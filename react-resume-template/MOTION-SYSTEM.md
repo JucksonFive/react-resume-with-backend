@@ -178,3 +178,7 @@ The whole `[data-anim]` block is wrapped in `@media (prefers-reduced-motion: no-
 ## Forest hero
 
 The original WebP is the initial frame and fallback. The silent 12-second loop in `public/images/hero-forest.mp4` uses the same 1536 × 1024 crop. Both layers share one parallax transform. Playback starts in view and pauses offscreen. With reduced motion, the video is never mounted. The hero’s pause control also stops the mist and tagline rotation.
+
+## Thoughts landscape
+
+The 18-second silent loop in `public/images/thoughts-forest.mp4` uses the same bottom-aligned crop as the still image. The video mounts within 240px of the viewport and plays only while visible. Its pause button is independent of quote rotation. The Sanity image or local WebP remains visible while loading, on media failure and with reduced motion. The hero and landscape share `src/components/motion/ForestLoop.tsx` and `src/hooks/usePrefersReducedMotion.ts`.
