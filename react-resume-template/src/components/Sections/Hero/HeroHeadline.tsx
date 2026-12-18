@@ -3,7 +3,7 @@ import {FC, useEffect, useState} from 'react';
 
 import {profile} from '../../../data/profile';
 
-const ROLES: readonly string[] = ['ships products', 'writes clean TS', 'obsesses over UX'] as const;
+const ROLES: readonly string[] = ['ships products', 'writes clean TS', 'builds with AI'] as const;
 
 /**
  * Hero headline: an h1 naming the person, role and location, plus a rotating tagline.
@@ -43,11 +43,11 @@ const HeroHeadline: FC<{readonly paused: boolean}> = ({paused}) => {
         </span>
       </h1>
       <p className="mt-6 text-lg text-zinc-200/90 max-w-xl mx-auto drop-shadow-[0_1px_10px_rgba(0,0,0,0.5)]">
-        A full-stack engineer who{' '}
+        A full-stack engineer who <br className="min-[390px]:hidden" />
         {paused ? (
-          <span className="font-medium text-white">{currentRole}</span>
+          <span className="font-medium text-white">{currentRole}.</span>
         ) : (
-          <span className="inline-block min-w-[10ch] text-left align-baseline">
+          <span className="inline-block align-baseline">
             <AnimatePresence initial={false} mode="wait">
               <motion.span
                 animate={{opacity: 1, y: 0}}
@@ -56,12 +56,11 @@ const HeroHeadline: FC<{readonly paused: boolean}> = ({paused}) => {
                 initial={{opacity: 0, y: 8}}
                 key={currentRole}
                 transition={{duration: 0.35, ease: [0.22, 1, 0.36, 1]}}>
-                {currentRole}
+                {currentRole}.
               </motion.span>
             </AnimatePresence>
           </span>
         )}
-        .
       </p>
     </>
   );

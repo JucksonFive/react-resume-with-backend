@@ -8,6 +8,7 @@ allowBuilds:
   unrs-resolver: true
 overrides:
   esbuild: 0.28.1
+  skills@1.10.1>tar: 8.1.5
 peerDependencyRules:
   allowedVersions:
     tailwindcss: ^4.3.1

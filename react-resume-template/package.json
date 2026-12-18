@@ -34,7 +34,7 @@
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "next-sitemap": "^4.2.3",
-    "radix-ui": "^1.9.1",
+    "radix-ui": "1.9.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",
@@ -74,12 +74,7 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": "26.x"
   },
-  "pnpm": {
-    "overrides": {
-      "skills@1.10.1>tar": "8.1.5"
-    }
-  },
-  "packageManager": "pnpm@9.15.9"
+  "packageManager": "pnpm@12.30.1"
 }
