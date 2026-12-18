@@ -9,7 +9,7 @@ Personal CV and developer portfolio of Jukka-Pekka Lappalainen, live at [jukkis.
 
 ## Getting started
 
-Requirements: Node.js 24 (see `.nvmrc`) and pnpm 9.15.9 (pinned in `packageManager`; Corepack or a newer pnpm switches to it automatically).
+Requirements: Node.js 26 (see `.nvmrc`) and pnpm 12.30.1 (pinned in `packageManager`; Corepack or a newer pnpm switches to it automatically).
 
 ```bash
 pnpm install:all     # installs both packages from their lockfiles
