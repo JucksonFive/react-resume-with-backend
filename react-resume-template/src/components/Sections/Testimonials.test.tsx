@@ -50,11 +50,15 @@ it('loads near the viewport, plays only in view and keeps the two controls indep
   viewport.nearby = true;
   rerender(<Testimonials quoteBackgroundImage={null} />);
   expect(container.querySelector('video')).toHaveAttribute('src', '/images/thoughts-forest.mp4');
+  const mist = container.querySelector('.thoughts-mist');
+  expect(mist).toHaveStyle({animationPlayState: 'paused'});
   expect(play).not.toHaveBeenCalled();
   viewport.visible = true;
   rerender(<Testimonials />);
+  expect(mist).toHaveStyle({animationPlayState: 'running'});
   expect(play).toHaveBeenCalledOnce();
   fireEvent.click(screen.getByRole('button', {name: 'Pause landscape animation'}));
+  expect(mist).toHaveStyle({animationPlayState: 'paused'});
   expect(pause).toHaveBeenCalledOnce();
   fireEvent.click(screen.getByRole('button', {name: 'Play quotes'}));
   expect(play).toHaveBeenCalledOnce();
@@ -63,6 +67,7 @@ it('loads near the viewport, plays only in view and keeps the two controls indep
   expect(screen.getByRole('button', {name: 'Pause quotes'})).toBeVisible();
   viewport.visible = false;
   rerender(<Testimonials quoteBackgroundImage={null} />);
+  expect(mist).toHaveStyle({animationPlayState: 'paused'});
   expect(pause).toHaveBeenCalledTimes(2);
 });
 
