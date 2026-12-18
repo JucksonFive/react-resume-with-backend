@@ -154,6 +154,38 @@ video.forest-loop::-webkit-media-controls-overlay-play-button {
   display: none !important;
 }
 
+/* Two soft banks of mist cross the valley at different depths. */
+.thoughts-mist::before,
+.thoughts-mist::after {
+  content: '';
+  position: absolute;
+  inset: 0 -18%;
+  background:
+    radial-gradient(ellipse 20% 14% at 29% 62%, #fffaf3a1, transparent),
+    radial-gradient(ellipse 15% 9% at 49% 66%, #fffaf370, transparent),
+    radial-gradient(ellipse 22% 16% at 75% 53%, #fffaf38a, transparent);
+  animation: valley-drift 19s ease-in-out -6s infinite alternate;
+  animation-play-state: inherit;
+}
+
+.thoughts-mist::after {
+  background:
+    radial-gradient(ellipse 22% 10% at 42% 76%, #faf6f280, transparent),
+    radial-gradient(ellipse 16% 12% at 69% 71%, #faf6f29c, transparent);
+  animation-duration: 27s;
+  animation-delay: -12s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes valley-drift {
+  from {
+    transform: translate(-10%, 2%);
+  }
+  to {
+    transform: translate(10%, -3%);
+  }
+}
+
 /* Hard kill for users who request reduced motion: cancel ALL animation/transition. */
 @media (prefers-reduced-motion: reduce) {
   *,

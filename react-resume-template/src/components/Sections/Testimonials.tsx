@@ -24,6 +24,8 @@ const Testimonials: FC<{quoteBackgroundImage?: SanityQuoteBackground | null}> = 
   const [failed, setFailed] = useState(false);
   const showVideo = nearby && !reducedMotion && !failed;
 
+  const landscapePlaying = visible && !paused;
+
   const chooseQuote = (index: number): void => {
     setPlaying(false);
     setActiveIndex(index);
@@ -48,9 +50,14 @@ const Testimonials: FC<{quoteBackgroundImage?: SanityQuoteBackground | null}> = 
             className="-z-20 object-bottom"
             src="/images/thoughts-forest.mp4"
             preload="auto"
-            playing={visible && !paused}
+            playing={landscapePlaying}
             onBlocked={setPaused}
             onFailure={setFailed}
+          />
+          <div
+            aria-hidden
+            className="thoughts-mist pointer-events-none absolute inset-0 -z-15 overflow-hidden"
+            style={{animationPlayState: landscapePlaying ? 'running' : 'paused'}}
           />
           <button
             type="button"
