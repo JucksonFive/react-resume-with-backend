@@ -41,7 +41,7 @@ const Testimonials: FC<{quoteBackgroundImage?: SanityQuoteBackground | null}> = 
       className="relative isolate mt-20 scroll-mt-16 bg-cover bg-bottom px-5 pt-24 pb-40 text-center text-foreground lg:mt-28 lg:pt-36 lg:pb-52"
       ref={section}
       id={SectionId.Testimonials}
-      style={{backgroundImage: 'url(' + background + ')'}}>
+      style={{backgroundImage: `url("${background}")`}}>
       {showVideo && (
         <>
           <ForestLoop
