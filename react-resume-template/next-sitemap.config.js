@@ -1,5 +1,3 @@
-/* eslint-env node */
-
 /**
  * Sitemap and robots.txt generation (runs after `next build`).
  *
